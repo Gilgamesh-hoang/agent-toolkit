@@ -38,6 +38,26 @@ item, check:
   has, like subagent `tools:`/`model:` frontmatter, or a specific MCP
   tool).
 
+## 3b. Plugins (`registry.json`'s `plugins` array — Claude Code only)
+
+These are whole Claude Code marketplace plugins (bundles of many skills),
+not vendored here at all — there's no local content or hash to check,
+only a pinned marketplace + version for reference. `install.sh`/`.ps1`
+cannot install these: `/plugin` is a Claude Code **slash command**, typed
+inside an interactive session, not something a shell script can run. For
+each entry, tell the user to run, inside Claude Code:
+
+```
+/plugin marketplace add <marketplace.url>
+/plugin install <plugin_ref>
+```
+
+e.g. for the `ponytail` entry: `/plugin marketplace add
+https://github.com/DietrichGebert/ponytail.git` then `/plugin install
+ponytail@ponytail`. `pinned_commit` is only a record of what commit this
+repo last saw installed — `/plugin install` always takes the
+marketplace's current head, it cannot be pointed at a specific commit.
+
 ## 4. Install, by type and by harness
 
 | type | Claude Code target | Codex target | Antigravity |

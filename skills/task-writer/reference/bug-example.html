@@ -1,0 +1,140 @@
+<!--
+Reference output. Title cho task nay:
+  Fix check-in rejected early when a shift rule is out of window
+
+Chu y: 2 dong trong giua cac block top-level, <li> thut 1 tab,
+escape &#39; &quot; &mdash; &ndash; &amp;, ket thuc bang <p><br></p>.
+-->
+<p><strong>Summary</strong></p>
+
+
+
+<p>When an employee&#39;s check-in is validated against a profile that has multiple rules, the system stops as soon as it reaches a rule tied to a shift whose allowed time window the check-in falls outside of. It rejects the check-in with a hard error at that point, without evaluating the remaining (lower-priority) rules &mdash; even though one of those rules might have accepted the check-in.</p>
+
+
+
+<p><strong>Current Behavior (bug)</strong></p>
+
+
+
+<ul>
+
+	<li>Rules within a profile are evaluated in priority order.</li>
+
+	<li>If the check-in time is outside the allowed window of a shift attached to one of the rules, the whole check-in is immediately rejected and no further rules are checked.</li>
+
+	<li>The rejection is returned as a hard request error, and the error message describes the time window of that specific shift.</li>
+
+</ul>
+
+
+
+<p><strong>Impact</strong></p>
+
+
+
+<ol>
+
+	<li>A check-in that would legitimately match a later rule is wrongly rejected, purely because an earlier rule referenced a shift the employee is not actually working.</li>
+
+	<li>The error message is misleading: it points at the time window of an unrelated shift (e.g. a night shift) while the employee is actually within a different shift&#39;s window (e.g. an afternoon shift). This confuses employees and increases support tickets.</li>
+
+</ol>
+
+
+
+<p><strong>Expected Behavior (after fix)</strong></p>
+
+
+
+<ul>
+
+	<li>A shift whose time window does not fit the check-in time only causes that one rule to be treated as &quot;not matched&quot;; it never aborts the evaluation of the other rules.</li>
+
+	<li>All applicable rules are evaluated before the final outcome is decided. If any rule matches, the check-in is accepted.</li>
+
+	<li>If no rule matches, the check-in is marked invalid and the reason reflects the rule most relevant to the employee.</li>
+
+	<li>The &quot;outside the allowed time window&quot; message is shown only when that out-of-window shift rule is itself the most relevant one &mdash; i.e. the employee belongs to that shift but punched at the wrong time. It is never shown for a shift unrelated to the employee.</li>
+
+</ul>
+
+
+
+<p><strong>Acceptance Criteria</strong></p>
+
+
+
+<ul>
+
+	<li>A check-in that matches any applicable rule is accepted, regardless of rule order or the presence of other rules whose shift window it does not fit.</li>
+
+	<li>When no rule matches, the outcome reflects the most relevant failing rule &mdash; not an unrelated shift.</li>
+
+	<li>The time-window error is raised only when the out-of-window shift rule is the most relevant failure; otherwise a normal &quot;invalid check-in&quot; result is returned (no hard error).</li>
+
+	<li>The employee is never shown a time-window message for a shift that is not the one relevant to them.</li>
+
+</ul>
+
+
+
+<p><strong>Test Scenarios</strong></p>
+
+
+
+<p><strong>Scenario 1 &mdash; Afternoon punch while the profile also has a night-shift rule (the reported case)</strong></p>
+
+<ul>
+
+	<li><strong>Setup:</strong> The employee&#39;s profile has several rules. One rule is tied to a Night shift (check-in allowed 18:00&ndash;23:29); another is tied to an afternoon shift (around 13:30&ndash;17:30). The employee checks in at 16:57.</li>
+
+	<li><strong>Actual (before fix):</strong> The request fails with a hard error &mdash; &quot;Check-in is outside the allowed time window (must be between 18:00 and 23:29)&quot;. The check-in is blocked, and the message refers to the night shift the employee is not working.</li>
+
+	<li><strong>Expected (after fix):</strong> The request succeeds (no hard error). The check-in is recorded as invalid with the reason &quot;Late check-in&quot; against the afternoon shift &mdash; the shift actually relevant to the employee. The night-shift rule no longer blocks the evaluation.</li>
+
+</ul>
+
+
+
+<p><strong>Scenario 2 &mdash; A later rule would accept the check-in</strong></p>
+
+<ul>
+
+	<li><strong>Setup:</strong> The first rule&#39;s shift does not fit the check-in time, but a later rule (correct network / location plus a shift whose window fits) does.</li>
+
+	<li><strong>Actual (before fix):</strong> The check-in is rejected with a hard error at the first rule; the later, matching rule is never reached.</li>
+
+	<li><strong>Expected (after fix):</strong> The check-in is accepted (valid), because the later rule matches.</li>
+
+</ul>
+
+
+
+<p><strong>Scenario 3 &mdash; Employee genuinely on the night shift but punches early (legitimate rejection preserved)</strong></p>
+
+<ul>
+
+	<li><strong>Setup:</strong> The employee belongs to the Night shift (their network / location matches that rule) and no other rule matches; they check in at 16:57, before the allowed 18:00.</li>
+
+	<li><strong>Actual &amp; Expected (unchanged):</strong> The check-in is rejected with &quot;outside the allowed time window (must be between 18:00 and 23:29)&quot;. This behaviour must still hold &mdash; the message is now shown only because the night-shift rule is genuinely the most relevant one.</li>
+
+</ul>
+
+
+
+<p><strong>Notes</strong></p>
+
+
+
+<ul>
+
+	<li><strong>Empty accepted-outcomes configuration (separate issue):</strong> Profiles where a shift&#39;s list of accepted check-in outcomes is left empty cause every check-in to fail by default. This is a configuration problem to be guarded when a rule is created; it is distinct from the rule-evaluation bug above.</li>
+
+	<li><strong>Batch submission (separate ticket):</strong> When multiple check-ins are submitted in one batch, a single failing item currently aborts the whole batch. Isolating each item so one failure does not block the others is tracked separately and is not part of this fix.</li>
+
+</ul>
+
+
+
+<p><br></p>

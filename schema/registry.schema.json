@@ -9,9 +9,32 @@
     "items": {
       "type": "array",
       "items": { "$ref": "#/$defs/item" }
+    },
+    "plugins": {
+      "type": "array",
+      "description": "Claude Code marketplace plugins in use. Not vendored (no local content, no hash) — a plugin installs through Claude Code's own `/plugin` mechanism, which install.sh cannot drive. See INSTALL.md's Plugins section.",
+      "items": { "$ref": "#/$defs/plugin" }
     }
   },
   "$defs": {
+    "plugin": {
+      "type": "object",
+      "required": ["id", "plugin_ref", "version", "marketplace"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "plugin_ref": { "type": "string", "description": "<plugin-name>@<marketplace-name>, exactly as /plugin install expects it." },
+        "version": { "type": "string" },
+        "pinned_commit": { "type": ["string", "null"], "description": "gitCommitSha at the time this was recorded, from ~/.claude/plugins/installed_plugins.json, for reference only — /plugin install always takes the marketplace's current head, not this pin." },
+        "marketplace": {
+          "type": "object",
+          "required": ["name", "url"],
+          "properties": {
+            "name": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        }
+      }
+    },
     "item": {
       "type": "object",
       "required": ["id", "type", "path", "version", "hash", "portable", "harness", "source"],

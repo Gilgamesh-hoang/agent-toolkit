@@ -1,0 +1,7 @@
+{
+  "type": "vendored",
+  "origin_url": null,
+  "origin_ref": null,
+  "license": "Apache 2.0",
+  "note": "SKILL.md frontmatter states version 4.8.0 and license Apache 2.0, but no origin repo URL is recorded upstream; installed 2026-11-02 alongside 4 companion subagents (impeccable-asset-producer, impeccable-documenter, impeccable-finish-reviewer, impeccable-manual-edit-applier) not included here. scripts/bin/ (17MB darwin-arm64 binary) is intentionally excluded: the skills own launcher downloads and checksum-verifies it on first run, and a platform-specific binary has no place in a portable repo anyway."
+}

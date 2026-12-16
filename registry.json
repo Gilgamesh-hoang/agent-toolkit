@@ -1,7 +1,30 @@
 {
   "$schema": "./schema/registry.schema.json",
   "name": "agent-toolkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "plugins": [
+    {
+      "id": "ponytail",
+      "plugin_ref": "ponytail@ponytail",
+      "version": "4.8.4",
+      "pinned_commit": "16f29800fd2681bdf24f3eb4ccffe38be3baec6b",
+      "marketplace": { "name": "ponytail", "url": "https://github.com/DietrichGebert/ponytail.git" }
+    },
+    {
+      "id": "mattpocock-skills",
+      "plugin_ref": "mattpocock-skills@mattpocock",
+      "version": "1.2.0",
+      "pinned_commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+      "marketplace": { "name": "mattpocock", "url": "https://github.com/mattpocock/skills.git" }
+    },
+    {
+      "id": "agent-skills",
+      "plugin_ref": "agent-skills@addy-agent-skills",
+      "version": "0.6.13",
+      "pinned_commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
+      "marketplace": { "name": "addy-agent-skills", "url": "https://github.com/addyosmani/agent-skills.git" }
+    }
+  ],
   "items": [
     {
       "id": "changelog-entry",
@@ -35,6 +58,211 @@
       "harness": ["claude-code"],
       "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
       "tags": ["changelog", "subagent"]
+    },
+    {
+      "id": "create-merge-request",
+      "type": "skill",
+      "path": "skills/create-merge-request",
+      "version": "1.0.0",
+      "hash": "sha256:298ce6c211b91535e3d163bc9a1cbccbbca007f9cd715dc923dd641055f43b1a",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
+      "tags": ["gitlab", "merge-request"],
+      "note": "Hardcodes ~/.claude/mr-creator/ — a separate engine installed outside this skill's own folder, not vendored here. Not self-contained without it."
+    },
+    {
+      "id": "create-ticket",
+      "type": "skill",
+      "path": "skills/create-ticket",
+      "version": "1.0.0",
+      "hash": "sha256:905cd15d46c27de35756fc8d8778bc917c9890a49f8aff6aec2dd4546fb5f56d",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
+      "tags": ["xperc", "ticket"]
+    },
+    {
+      "id": "daily-report",
+      "type": "skill",
+      "path": "skills/daily-report",
+      "version": "1.0.0",
+      "hash": "sha256:f0c8b48c5e79107f11bfb640d904cb01e875eceac0ae045e9dcaa897e5b5213c",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
+      "tags": ["report", "standup"],
+      "note": "Reads ~/.claude/projects/*/*.jsonl — Claude Code's own session-log format, not available on other harnesses."
+    },
+    {
+      "id": "demo-video",
+      "type": "skill",
+      "path": "skills/demo-video",
+      "version": "1.0.0",
+      "hash": "sha256:998d4405ecd26cef5ecef4533008a56d3a3f9559047717d37d95987156abeeda",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
+      "tags": ["playwright", "video", "qc"]
+    },
+    {
+      "id": "find-bug-owner",
+      "type": "skill",
+      "path": "skills/find-bug-owner",
+      "version": "1.0.0",
+      "hash": "sha256:d35cd825a349012e0310fa0aad2b54dd6ab65a98db3632b2799fd0d9636d4a0b",
+      "portable": true,
+      "harness": ["claude-code", "codex", "antigravity"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
+      "tags": ["git", "debugging"]
+    },
+    {
+      "id": "hoang-team-report-ai",
+      "type": "skill",
+      "path": "skills/hoang-team-report-ai",
+      "version": "1.0.0",
+      "hash": "sha256:053599c290891d82db18bb2b8b100998cd3cbae327477378ff235da5f8b56f0f",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
+      "tags": ["report", "team"],
+      "note": "A cached .xperc-token was excluded from vendoring (live credential, re-created at runtime by the skill's own auth flow)."
+    },
+    {
+      "id": "nplus-test",
+      "type": "skill",
+      "path": "skills/nplus-test",
+      "version": "1.0.0",
+      "hash": "sha256:72b51bac6f702e97b03ecdfcdf39f66c31224acf179bac939620ece95a79c301",
+      "portable": true,
+      "harness": ["claude-code", "codex", "antigravity"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
+      "tags": ["spring-boot", "jpa", "testing", "n-plus-one"]
+    },
+    {
+      "id": "read-issue",
+      "type": "skill",
+      "path": "skills/read-issue",
+      "version": "1.0.0",
+      "hash": "sha256:5843b3d1cdf95305e64a2ad4e05b3d2626c11aef2bdd1de958e1d4e563c84190",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
+      "tags": ["syrix", "issue"],
+      "note": "Cached .xperc-token/.xperc-refresh-token were excluded from vendoring (live credentials, re-created at runtime by the skill's own auth flow)."
+    },
+    {
+      "id": "read-ticket",
+      "type": "skill",
+      "path": "skills/read-ticket",
+      "version": "1.0.0",
+      "hash": "sha256:ce1b43169be3f62fe612ca1cf91f75cfda9770e9bfe820f6077ebcd71b6a45b9",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
+      "tags": ["xperc", "ticket"],
+      "note": "Cached .xperc-token/.xperc-refresh-token were excluded from vendoring (live credentials, re-created at runtime by the skill's own auth flow)."
+    },
+    {
+      "id": "report-be",
+      "type": "skill",
+      "path": "skills/report-be",
+      "version": "1.0.0",
+      "hash": "sha256:cade5c5dd926f7eae3d8bd0ab28bb6a8fc168950c410b76ddf627049978598bf",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
+      "tags": ["report", "gitlab"],
+      "note": "A live config file (XPERC_JWT + GITLAB_TOKEN) was found inside this skill's own folder and excluded from vendoring — it never belongs in git. Recreate it locally per the skill's own setup instructions after linking."
+    },
+    {
+      "id": "springboot-testing",
+      "type": "skill",
+      "path": "skills/springboot-testing",
+      "version": "1.0.0",
+      "hash": "sha256:d5e38e04a169131ae34707c1c550f00ae798de74a939d65e7e809ded9928da81",
+      "portable": true,
+      "harness": ["claude-code", "codex", "antigravity"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
+      "tags": ["spring-boot", "testing"]
+    },
+    {
+      "id": "task-writer",
+      "type": "skill",
+      "path": "skills/task-writer",
+      "version": "1.0.0",
+      "hash": "sha256:e057fc07a0d5e326342926e95bac91f9fcb246f39c324ee83b45d987f614a514",
+      "portable": true,
+      "harness": ["claude-code", "codex", "antigravity"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
+      "tags": ["ticket", "writing"]
+    },
+    {
+      "id": "update-desc-ticket",
+      "type": "skill",
+      "path": "skills/update-desc-ticket",
+      "version": "1.0.0",
+      "hash": "sha256:c2c7a336abdb9bd2d866e55cc0f4eda04d221eddfd42ff06cde7e9206514bdf0",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
+      "tags": ["xperc", "ticket"]
+    },
+    {
+      "id": "design-taste-frontend",
+      "type": "skill",
+      "path": "skills/design-taste-frontend",
+      "version": "1.0.0",
+      "hash": "sha256:6574fce6b781de75e2744bc2f82262c77c8f4491bfc267cf54f23ac447f777ba",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": {
+        "type": "vendored", "origin_url": null, "origin_ref": null, "license": null,
+        "note": "Installed from the internet circa 2026-11-02; no attribution found in the files, origin not traced."
+      },
+      "tags": ["design", "frontend"]
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "type": "skill",
+      "path": "skills/ui-ux-pro-max",
+      "version": "1.0.0",
+      "hash": "sha256:61e1f36f863a6047ea2b51bc6ae7da72bd572e1d3b4bfedda4f93da1d3b33990",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": {
+        "type": "vendored", "origin_url": null, "origin_ref": null, "license": null,
+        "note": "Installed from the internet circa 2026-11-02; no attribution found in the files, origin not traced."
+      },
+      "tags": ["design", "ui-ux"]
+    },
+    {
+      "id": "impeccable",
+      "type": "skill",
+      "path": "skills/impeccable",
+      "version": "4.8.0",
+      "hash": "sha256:e9514c0807f5516411d7f08b23aba6497c86b053c2829e0d9d559eaeeaf07b66",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": {
+        "type": "vendored", "origin_url": null, "origin_ref": null, "license": "Apache 2.0",
+        "note": "Version and license come from the skill's own frontmatter; upstream repo URL was not recorded and is not traced. scripts/bin/ (17MB platform binary) is intentionally excluded — the skill's own launcher downloads and checksum-verifies it on first run. Installed 2026-11-02 together with 4 companion subagents (impeccable-asset-producer, impeccable-documenter, impeccable-finish-reviewer, impeccable-manual-edit-applier) not included in this repo."
+      },
+      "tags": ["design", "frontend", "ui-ux"]
+    },
+    {
+      "id": "business-analyst",
+      "type": "agent",
+      "path": "agents/business-analyst.md",
+      "version": "1.0.0",
+      "hash": "sha256:29323f58ff3d075f57c040c86f17e3ccf2d18089ed4cdd352f8e230429e85505",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": {
+        "type": "vendored", "origin_url": null, "origin_ref": null, "license": null,
+        "note": "Generic checklist-style content with no internal/company references and no version metadata, installed 2026-07-27 — looks like a public subagent-collection template rather than self-authored. Origin not traced; flagged for the owner to confirm."
+      },
+      "tags": ["business-analysis", "subagent"]
     }
   ]
 }

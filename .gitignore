@@ -1,3 +1,17 @@
 .DS_Store
 *.swp
 .skills-lock.json
+
+# Safety net for vendoring a skill from ~/.claude/skills/: these are the
+# filenames that have actually leaked live credentials here once already
+# (see git history / CONTRIBUTING.md). Caught by CI secret-scan too, but
+# this stops them from ever being `git add`-able by accident.
+**/config
+.xperc-token
+.xperc-refresh-token
+*.token
+*token.json
+
+# build/cache junk that cp -R can drag in from a live skill directory
+__pycache__/
+*.pyc

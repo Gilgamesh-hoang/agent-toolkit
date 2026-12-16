@@ -39,6 +39,11 @@ agent-toolkit/
 └── templates/               # starting points for each artifact type, including a remote-skill stub
 ```
 
+`registry.json` also has a top-level `plugins` array for whole Claude Code
+marketplace plugins (ponytail, mattpocock-skills, agent-skills) — these
+aren't vendored at all, just pinned for reference; see `INSTALL.md`
+§3b for why they install differently from everything else here.
+
 ## The four artifact types
 
 | Type | Portable across harnesses? | Notes |

@@ -42,6 +42,16 @@ means the stored hash no longer matches, i.e. you forgot this step).
   you got it and at what commit/tag, and `license` to its actual license.
   It will silently drift from upstream — that's an accepted tradeoff of
   vendoring, not a bug.
+  If you can't actually identify the upstream (found it already installed
+  locally, no README/frontmatter attribution, don't remember downloading
+  it) — still mark it `vendored`, not `authored`: leave `origin_url`/
+  `origin_ref`/`license` as whatever you genuinely know (often `null`),
+  and add a plain-English `"note"` field next to them saying what's known
+  (install date, any version/license the file states itself) and that the
+  real origin isn't traced. A honest "unknown" beats a confident guess.
+  A `"note"` field is also fine directly on an `item` entry (not just
+  inside `source`) for a caveat that isn't about origin — e.g. a hidden
+  dependency on something outside the item's own folder.
 - **`remote`** — you found a skill you like but don't want to duplicate.
   Use `templates/remote-skill-template/` to create a *stub*: its
   `SKILL.md` should have the real trigger `description` (copied from
@@ -49,6 +59,15 @@ means the stored hash no longer matches, i.e. you forgot this step).
   `source.json`'s `origin_url`/`origin_ref`. Do not copy the real
   instructions into the stub — see `INSTALL.md` step 3 for what an
   installing agent does with a `remote` item.
+
+## Adding a Claude Code plugin reference
+
+A plugin (a marketplace bundle of many skills/commands, installed via
+`/plugin`) is not vendored like a skill — add it to `registry.json`'s
+top-level `plugins` array instead (`id`, `plugin_ref`, `version`,
+`pinned_commit`, `marketplace.{name,url}`), pulled straight from
+`~/.claude/plugins/installed_plugins.json` and `known_marketplaces.json`.
+No hash, no `source.type` — there's no local content to drift.
 
 ## Rules for every item
 
