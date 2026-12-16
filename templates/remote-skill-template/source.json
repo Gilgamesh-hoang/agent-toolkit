@@ -1,0 +1,6 @@
+{
+  "type": "remote",
+  "origin_url": "https://github.com/<owner>/<repo>",
+  "origin_ref": "<commit-sha-or-tag-you-pinned>",
+  "license": "<upstream license, e.g. MIT>"
+}

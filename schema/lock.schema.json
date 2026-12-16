@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": ".skills-lock.json",
+  "description": "Lives in a CONSUMING project or machine, not in agent-toolkit itself. Records which version/hash of each vendored (copied) item was installed there, so `install.sh doctor` can detect drift against the live registry.json. Symlinked items don't need an entry — they can never drift.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "required": ["version", "hash", "installed_at"],
+    "properties": {
+      "version": { "type": "string" },
+      "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+      "installed_at": { "type": "string", "format": "date-time" }
+    }
+  }
+}

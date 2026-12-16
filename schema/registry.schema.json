@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agent-toolkit registry",
+  "type": "object",
+  "required": ["name", "version", "items"],
+  "properties": {
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": ["id", "type", "path", "version", "hash", "portable", "harness", "source"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "type": { "enum": ["skill", "rule", "agent", "workflow"] },
+        "path": { "type": "string", "description": "Repo-relative path: a directory for a skill, a single file for rule/agent/workflow." },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "See install.sh sha256_of / sha256_of_dir for exactly how this is computed." },
+        "portable": { "type": "boolean", "description": "False if the content itself depends on a specific harness's tool names or mechanisms (e.g. a Claude Code subagent's tools/model frontmatter, an MCP tool reference)." },
+        "harness": {
+          "type": "array",
+          "items": { "enum": ["claude-code", "codex", "antigravity"] },
+          "description": "Harnesses this item is known to work on. Empty/omitted elsewhere means: not verified, ask before installing."
+        },
+        "source": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "enum": ["authored", "vendored", "remote"] },
+            "origin_url": { "type": ["string", "null"] },
+            "origin_ref": { "type": ["string", "null"] },
+            "license": { "type": ["string", "null"] }
+          }
+        },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

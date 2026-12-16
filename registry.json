@@ -1,0 +1,40 @@
+{
+  "$schema": "./schema/registry.schema.json",
+  "name": "agent-toolkit",
+  "version": "0.1.0",
+  "items": [
+    {
+      "id": "changelog-entry",
+      "type": "skill",
+      "path": "skills/changelog-entry",
+      "version": "1.0.0",
+      "hash": "sha256:b5fa87ce2e91efacf67c90801b8f51896e8f2748fc37ee84fef0d5725b6e5a79",
+      "portable": true,
+      "harness": ["claude-code", "codex", "antigravity"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
+      "tags": ["changelog", "release-notes"]
+    },
+    {
+      "id": "no-secrets-in-commits",
+      "type": "rule",
+      "path": "rules/no-secrets-in-commits.md",
+      "version": "1.0.0",
+      "hash": "sha256:818b92c258545f654bed310dc6baf1c25edb092f912d239be1837b286c9e70b8",
+      "portable": true,
+      "harness": ["claude-code", "codex"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
+      "tags": ["git", "security"]
+    },
+    {
+      "id": "changelog-writer",
+      "type": "agent",
+      "path": "agents/changelog-writer.md",
+      "version": "1.0.0",
+      "hash": "sha256:18898e691bf4adc429228557c500c24e324f8c269422582be5798ffaadbb1c13",
+      "portable": false,
+      "harness": ["claude-code"],
+      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
+      "tags": ["changelog", "subagent"]
+    }
+  ]
+}
