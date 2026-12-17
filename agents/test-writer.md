@@ -1,5 +1,5 @@
 ---
-name: xcorp-backend-test-writer
+name: test-writer
 description: Write and run tests (unit, integration, N+1) for xcorp-backend. Use for EVERY test-writing task — the main session must delegate test writing here instead of writing tests itself.
 model: sonnet
 effort: high

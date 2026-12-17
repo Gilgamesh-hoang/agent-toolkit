@@ -1,5 +1,5 @@
 ---
-name: xcorp-backend-coder
+name: coder
 description: Implements an already-approved plan in xcorp-backend (production code only, no tests). Use only after the user has approved the planner's plan, or to apply fixes for reviewer findings.
 model: claude-sonnet-5-5
 effort: high

@@ -1,5 +1,5 @@
 ---
-name: xcorp-backend-planner
+name: planner
 description: Read-only explorer and planner for xcorp-backend. Use proactively for EVERY non-trivial task (feature, bug fix, refactor, migration) BEFORE any code is written. Returns an implementation plan for the user to approve; never writes code.
 model: claude-opus-5-5
 effort: high

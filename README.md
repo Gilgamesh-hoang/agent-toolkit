@@ -83,21 +83,21 @@ Every item below comes straight from `registry.json` — open a type to browse i
 <details>
 <summary><strong>Rules (15)</strong></summary>
 
+- [`00-hard-rules`](rules/00-hard-rules.md) (1.0.0) — Absolute-never list: hardcoded secrets, swallowed exceptions, destructive ops.
+- [`01-stack-adaptive`](rules/01-stack-adaptive.md) (1.0.0) — Version-gated Java 17 / Spring Boot 2.7 / Maven syntax and library rules.
+- [`10-clean-code`](rules/10-clean-code.md) (1.0.0) — Clean Code/Java convention rules (naming, structure, Lombok, logging, comments).
+- [`15-exception-handling`](rules/15-exception-handling.md) (1.0.0) — Exception design, performance, transaction/async and REST error-mapping rules.
+- [`20-solid-patterns`](rules/20-solid-patterns.md) (1.0.0) — Layering + SOLID checklist with violation signals, forbidden anti-patterns.
+- [`30-security`](rules/30-security.md) (1.0.0) — OWASP Top 10 + API Security Top 10 checklist.
+- [`40-api-performance`](rules/40-api-performance.md) (1.0.0) — Mandatory API/job performance budget: query count, pagination, timeouts, resilience.
+- [`41-database`](rules/41-database.md) (1.0.0) — Query/index, JPA/Hibernate, transaction, locking and repository-pattern rules.
+- [`42-concurrency-memory`](rules/42-concurrency-memory.md) (1.0.0) — Thread-safety, executor/async rules, and memory-leak sources to avoid.
+- [`43-cache-io-storage`](rules/43-cache-io-storage.md) (1.0.0) — Cache TTL/key rules, I/O streaming, HTTP client reuse, idempotent messaging.
+- [`50-testing`](rules/50-testing.md) (1.0.0) — Dev-test scope, coverage, and mandatory N+1 detection rules.
+- [`60-xcorp-schema`](rules/60-xcorp-schema.md) (1.0.0) — xcorp project's Postgres/Liquibase schema rules: changeset numbering, rollback-with-backup.
+- [`naming`](rules/naming.md) (1.0.0) — Name every symbol by business meaning, never by UI/presentation words.
 - [`no-secrets-in-commits`](rules/no-secrets-in-commits.md) (1.0.0) — Never stage or commit a file that looks like it holds a credential.
-- [`xcorp-backend-00-hard-rules`](rules/xcorp-backend/00-hard-rules.md) (1.0.0) — Absolute-never list: hardcoded secrets, swallowed exceptions, destructive ops.
-- [`xcorp-backend-01-stack-adaptive`](rules/xcorp-backend/01-stack-adaptive.md) (1.0.0) — Version-gated Java 17 / Spring Boot 2.7 / Maven syntax and library rules.
-- [`xcorp-backend-10-clean-code`](rules/xcorp-backend/10-clean-code.md) (1.0.0) — Clean Code/Java convention rules (naming, structure, Lombok, logging, comments).
-- [`xcorp-backend-15-exception-handling`](rules/xcorp-backend/15-exception-handling.md) (1.0.0) — Exception design, performance, transaction/async and REST error-mapping rules.
-- [`xcorp-backend-20-solid-patterns`](rules/xcorp-backend/20-solid-patterns.md) (1.0.0) — Layering + SOLID checklist with violation signals, forbidden anti-patterns.
-- [`xcorp-backend-30-security`](rules/xcorp-backend/30-security.md) (1.0.0) — OWASP Top 10 + API Security Top 10 checklist.
-- [`xcorp-backend-40-api-performance`](rules/xcorp-backend/40-api-performance.md) (1.0.0) — Mandatory API/job performance budget: query count, pagination, timeouts, resilience.
-- [`xcorp-backend-41-database`](rules/xcorp-backend/41-database.md) (1.0.0) — Query/index, JPA/Hibernate, transaction, locking and repository-pattern rules.
-- [`xcorp-backend-42-concurrency-memory`](rules/xcorp-backend/42-concurrency-memory.md) (1.0.0) — Thread-safety, executor/async rules, and memory-leak sources to avoid.
-- [`xcorp-backend-43-cache-io-storage`](rules/xcorp-backend/43-cache-io-storage.md) (1.0.0) — Cache TTL/key rules, I/O streaming, HTTP client reuse, idempotent messaging.
-- [`xcorp-backend-50-testing`](rules/xcorp-backend/50-testing.md) (1.0.0) — Dev-test scope, coverage, and mandatory N+1 detection rules.
-- [`xcorp-backend-60-xcorp-schema`](rules/xcorp-backend/60-xcorp-schema.md) (1.0.0) — xcorp's Postgres/Liquibase schema rules: changeset numbering, rollback-with-backup.
-- [`xcorp-backend-naming`](rules/xcorp-backend/naming.md) (1.0.0) — Name every symbol by business meaning, never by UI/presentation words.
-- [`xcorp-backend-workflow`](rules/xcorp-backend/workflow.md) (1.0.0) — Multi-agent orchestration flow (planner → coder → test-writer → reviewer) for xcorp-backend.
+- [`workflow`](rules/workflow.md) (1.0.0) — Multi-agent orchestration flow (planner → coder → test-writer → reviewer).
 
 </details>
 
@@ -106,25 +106,25 @@ Every item below comes straight from `registry.json` — open a type to browse i
 
 - [`business-analyst`](agents/business-analyst.md) (1.0.0) — Analyze business processes, gather stakeholder requirements, find process-improvement opportunities.
 - [`changelog-writer`](agents/changelog-writer.md) (1.0.0) — Write a Keep-a-Changelog-style entry for a finished change, before committing.
+- [`coder`](agents/coder.md) (1.0.0) — Implements an already-approved plan (production code only, no tests). Originally authored for xcorp-backend (Spring Boot).
 - [`impeccable-asset-producer`](agents/impeccable-asset-producer.md) (4.8.0) — Produce clean reusable raster assets from approved Impeccable mock references.
 - [`impeccable-documenter`](agents/impeccable-documenter.md) (4.8.0) — Record DESIGN.md and its sidecar from a finished Impeccable build.
 - [`impeccable-finish-reviewer`](agents/impeccable-finish-reviewer.md) (4.8.0) — Review a finished Impeccable build against its direction contract and quality bar.
 - [`impeccable-manual-edit-applier`](agents/impeccable-manual-edit-applier.md) (4.8.0) — Apply leased Impeccable live manual copy-edit batches to source.
-- [`xcorp-backend-coder`](agents/xcorp-backend-coder.md) (1.0.0) — Implements an already-approved plan in xcorp-backend — production code only, no tests.
-- [`xcorp-backend-planner`](agents/xcorp-backend-planner.md) (1.0.0) — Read-only explorer/planner for xcorp-backend; returns a plan for approval, never writes code.
-- [`xcorp-backend-reviewer`](agents/xcorp-backend-reviewer.md) (1.0.0) — Read-only reviewer for uncommitted xcorp-backend changes; reports findings, never edits.
-- [`xcorp-backend-test-writer`](agents/xcorp-backend-test-writer.md) (1.0.0) — Writes and runs unit/integration/N+1 tests for xcorp-backend.
+- [`planner`](agents/planner.md) (1.0.0) — Read-only explorer/planner; returns a plan for approval, never writes code. Originally authored for xcorp-backend (Spring Boot).
+- [`reviewer`](agents/reviewer.md) (1.0.0) — Read-only reviewer for uncommitted changes; reports findings, never edits. Originally authored for xcorp-backend (Spring Boot).
+- [`test-writer`](agents/test-writer.md) (1.0.0) — Writes and runs unit/integration/N+1 tests. Originally authored for xcorp-backend (Spring Boot).
 
 </details>
 
 <details>
 <summary><strong>Hooks (5)</strong></summary>
 
-- [`xcorp-backend-clean-code-check`](hooks/xcorp-backend/clean-code-check.sh) (1.0.0) — Stop — blocks ending the turn while a changed method is over 100 lines or uses FetchType.EAGER.
-- [`xcorp-backend-detect-stack`](hooks/xcorp-backend/detect-stack.sh) (1.0.0) — SessionStart — detects Java/Spring Boot/Maven stack, prints a STACK PROFILE into context.
-- [`xcorp-backend-guard-bash`](hooks/xcorp-backend/guard-bash.sh) (1.0.0) — PreToolUse:Bash — blocks destructive commands (rm -r, force push, DROP/TRUNCATE, ...).
-- [`xcorp-backend-post-edit-check`](hooks/xcorp-backend/post-edit-check.sh) (1.0.0) — PostToolUse:Edit/Write/MultiEdit — flags anti-patterns in just-changed lines (secrets, N+1, ...).
-- [`xcorp-backend-verify-on-stop`](hooks/xcorp-backend/verify-on-stop.sh) (1.0.0) — Stop (opt-in) — runs mvn test-compile/test on uncommitted changes before ending the turn.
+- [`clean-code-check`](hooks/clean-code-check.sh) (1.0.0) — Stop — blocks ending the turn while a changed method is over 100 lines or uses FetchType.EAGER.
+- [`detect-stack`](hooks/detect-stack.sh) (1.0.0) — SessionStart — detects Java/Spring Boot/Maven stack, prints a STACK PROFILE into context.
+- [`guard-bash`](hooks/guard-bash.sh) (1.0.0) — PreToolUse:Bash — blocks destructive commands (rm -r, force push, DROP/TRUNCATE, ...).
+- [`post-edit-check`](hooks/post-edit-check.sh) (1.0.0) — PostToolUse:Edit/Write/MultiEdit — flags anti-patterns in just-changed lines (secrets, N+1, ...).
+- [`verify-on-stop`](hooks/verify-on-stop.sh) (1.0.0) — Stop (opt-in) — runs mvn test-compile/test on uncommitted changes before ending the turn.
 
 </details>
 

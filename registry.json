@@ -680,11 +680,11 @@
       ]
     },
     {
-      "id": "xcorp-backend-coder",
+      "id": "coder",
       "type": "agent",
-      "path": "agents/xcorp-backend-coder.md",
+      "path": "agents/coder.md",
       "version": "1.0.0",
-      "hash": "sha256:8ad983e632c5184f429b944b03c9748bc52bdf38b7580d121f2c660c6ecee113",
+      "hash": "sha256:6c1e4071d078e1fff9c320d444dc17aba73fe784de01a346bceea963d74a41ff",
       "portable": false,
       "harness": [
         "claude-code"
@@ -703,11 +703,11 @@
       ]
     },
     {
-      "id": "xcorp-backend-planner",
+      "id": "planner",
       "type": "agent",
-      "path": "agents/xcorp-backend-planner.md",
+      "path": "agents/planner.md",
       "version": "1.0.0",
-      "hash": "sha256:e8b80a2ef5e01a4dc8743c334b788b80ea8b807021158453bd91cd217cc30ab9",
+      "hash": "sha256:cbc50445b16ed205694135f4e005b133bb1ee9106bd4953f8a1b646d58456739",
       "portable": false,
       "harness": [
         "claude-code"
@@ -726,11 +726,11 @@
       ]
     },
     {
-      "id": "xcorp-backend-reviewer",
+      "id": "reviewer",
       "type": "agent",
-      "path": "agents/xcorp-backend-reviewer.md",
+      "path": "agents/reviewer.md",
       "version": "1.0.0",
-      "hash": "sha256:e379b9659c2aa5af70793046a68cf7b11cba4e9d2b96fa39dd01ab20590d9b00",
+      "hash": "sha256:0f2b36965fba8562aee67480da1102f5622602a0e8ebafdeb16e7fb6759f21a4",
       "portable": false,
       "harness": [
         "claude-code"
@@ -750,11 +750,11 @@
       ]
     },
     {
-      "id": "xcorp-backend-test-writer",
+      "id": "test-writer",
       "type": "agent",
-      "path": "agents/xcorp-backend-test-writer.md",
+      "path": "agents/test-writer.md",
       "version": "1.0.0",
-      "hash": "sha256:7ac46dad3d51bc09d70cc50ea67af56178d218405671f4247b0b61ac85a1e70c",
+      "hash": "sha256:aacc17f011f32b8b48eba4c16605b1d1f0caee869ac40df6257d7efeccc2544b",
       "portable": false,
       "harness": [
         "claude-code"
@@ -774,9 +774,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-00-hard-rules",
+      "id": "00-hard-rules",
       "type": "rule",
-      "path": "rules/xcorp-backend/00-hard-rules.md",
+      "path": "rules/00-hard-rules.md",
       "version": "1.0.0",
       "hash": "sha256:aa1fd2222806bda3aa39d9151d5add844c3d7591b67abfa34289149257f287a0",
       "portable": false,
@@ -797,9 +797,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-01-stack-adaptive",
+      "id": "01-stack-adaptive",
       "type": "rule",
-      "path": "rules/xcorp-backend/01-stack-adaptive.md",
+      "path": "rules/01-stack-adaptive.md",
       "version": "1.0.0",
       "hash": "sha256:1f6b3b31dbf006b5df93e459f876603f8d3067c74716b842d5995428d77cddef",
       "portable": false,
@@ -819,9 +819,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-20-solid-patterns",
+      "id": "20-solid-patterns",
       "type": "rule",
-      "path": "rules/xcorp-backend/20-solid-patterns.md",
+      "path": "rules/20-solid-patterns.md",
       "version": "1.0.0",
       "hash": "sha256:6f940bc12d338d8a00a6e006d9d1b890b301be07baaee87b45f8f067d31b8ce5",
       "portable": false,
@@ -842,9 +842,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-30-security",
+      "id": "30-security",
       "type": "rule",
-      "path": "rules/xcorp-backend/30-security.md",
+      "path": "rules/30-security.md",
       "version": "1.0.0",
       "hash": "sha256:f62fd035dc75dfcbbf84d8c0f5256ad5e0d534b4e95af7905ca8da6bd26efaa1",
       "portable": false,
@@ -865,9 +865,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-40-api-performance",
+      "id": "40-api-performance",
       "type": "rule",
-      "path": "rules/xcorp-backend/40-api-performance.md",
+      "path": "rules/40-api-performance.md",
       "version": "1.0.0",
       "hash": "sha256:0c3dba2a65c8083490d951338e08fb00512fd4b6874d952892b20b0af83529b1",
       "portable": false,
@@ -888,9 +888,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-42-concurrency-memory",
+      "id": "42-concurrency-memory",
       "type": "rule",
-      "path": "rules/xcorp-backend/42-concurrency-memory.md",
+      "path": "rules/42-concurrency-memory.md",
       "version": "1.0.0",
       "hash": "sha256:7445e54d9c96bee0b6ca01dce4a39549a317dbf3dabb657eae862b1a422fe7a0",
       "portable": false,
@@ -911,9 +911,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-43-cache-io-storage",
+      "id": "43-cache-io-storage",
       "type": "rule",
-      "path": "rules/xcorp-backend/43-cache-io-storage.md",
+      "path": "rules/43-cache-io-storage.md",
       "version": "1.0.0",
       "hash": "sha256:293cb28319f4d55064fb04550dfeea1454367819e46bb24b5806d43ec63742fc",
       "portable": false,
@@ -934,9 +934,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-60-xcorp-schema",
+      "id": "60-xcorp-schema",
       "type": "rule",
-      "path": "rules/xcorp-backend/60-xcorp-schema.md",
+      "path": "rules/60-xcorp-schema.md",
       "version": "1.0.0",
       "hash": "sha256:db2df5044b06c192ed719cd670549afcbf3e8a9ac4812c0af23785db56dac96b",
       "portable": false,
@@ -958,9 +958,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-naming",
+      "id": "naming",
       "type": "rule",
-      "path": "rules/xcorp-backend/naming.md",
+      "path": "rules/naming.md",
       "version": "1.0.0",
       "hash": "sha256:96d4f5e5eb32d148639eb16fdb11411fb5774262028e302ffc7e36b35635ad3e",
       "portable": false,
@@ -980,9 +980,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-workflow",
+      "id": "workflow",
       "type": "rule",
-      "path": "rules/xcorp-backend/workflow.md",
+      "path": "rules/workflow.md",
       "version": "1.0.0",
       "hash": "sha256:42f42a33c89b9f4d78c1da21513f46ea8b3831befb29ed050d4ab6468d5f1b29",
       "portable": false,
@@ -1002,9 +1002,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-10-clean-code",
+      "id": "10-clean-code",
       "type": "rule",
-      "path": "rules/xcorp-backend/10-clean-code.md",
+      "path": "rules/10-clean-code.md",
       "version": "1.0.0",
       "hash": "sha256:ff42c2d75b082a02f17978a51ea968ce81e2269e305674fd2a8fb1f36aee96a4",
       "portable": false,
@@ -1025,9 +1025,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-15-exception-handling",
+      "id": "15-exception-handling",
       "type": "rule",
-      "path": "rules/xcorp-backend/15-exception-handling.md",
+      "path": "rules/15-exception-handling.md",
       "version": "1.0.0",
       "hash": "sha256:b4c1ac437facb35c752940edb6b6da704f2a16a6cad30a7412f91912097127df",
       "portable": false,
@@ -1039,7 +1039,7 @@
         "origin_url": null,
         "origin_ref": null,
         "license": null,
-        "note": "Exception design/performance/transaction/REST-mapping rules. MERGED: folds in error-handling.md's xcorp-specific conventions (BusinessException(ErrorMessage.X), ERR_{PREFIX}_{NNNN} codes, findById.orElseThrow pattern) and keeps its HTTP 406 access-denied override, which contradicts this file's own generic 403 mapping but matches the xcorp-backend-reviewer agent's checklist, so 406 is the confirmed real convention. error-handling.md was retired as redundant once merged."
+        "note": "Exception design/performance/transaction/REST-mapping rules. MERGED: folds in error-handling.md's xcorp-specific conventions (BusinessException(ErrorMessage.X), ERR_{PREFIX}_{NNNN} codes, findById.orElseThrow pattern) and keeps its HTTP 406 access-denied override, which contradicts this file's own generic 403 mapping but matches the reviewer agent's checklist, so 406 is the confirmed real convention. error-handling.md was retired as redundant once merged."
       },
       "tags": [
         "spring-boot",
@@ -1048,9 +1048,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-41-database",
+      "id": "41-database",
       "type": "rule",
-      "path": "rules/xcorp-backend/41-database.md",
+      "path": "rules/41-database.md",
       "version": "1.0.0",
       "hash": "sha256:7a83505373b8a60de17d59ccbc561530e2f3f1fa43378c3d10fa5067bb709bfa",
       "portable": false,
@@ -1072,9 +1072,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-50-testing",
+      "id": "50-testing",
       "type": "rule",
-      "path": "rules/xcorp-backend/50-testing.md",
+      "path": "rules/50-testing.md",
       "version": "1.0.0",
       "hash": "sha256:f1a7afe8ee96bf7ac6b38745abd719c60d6d91f8dab662fa0a6d7a862c2bef27",
       "portable": false,
@@ -1095,9 +1095,9 @@
       ]
     },
     {
-      "id": "xcorp-backend-detect-stack",
+      "id": "detect-stack",
       "type": "hook",
-      "path": "hooks/xcorp-backend/detect-stack.sh",
+      "path": "hooks/detect-stack.sh",
       "version": "1.0.0",
       "hash": "sha256:aa5331724dab324663d550ecd3c9d56b787869438b43eb590ab44698e689a63d",
       "portable": false,
@@ -1122,9 +1122,9 @@
       "timeout_seconds": 30
     },
     {
-      "id": "xcorp-backend-guard-bash",
+      "id": "guard-bash",
       "type": "hook",
-      "path": "hooks/xcorp-backend/guard-bash.sh",
+      "path": "hooks/guard-bash.sh",
       "version": "1.0.0",
       "hash": "sha256:dd79233afcd342dc5ad273d1bb9c1eded8476faf7976113a04717ed1a7e34424",
       "portable": false,
@@ -1149,9 +1149,9 @@
       "timeout_seconds": 10
     },
     {
-      "id": "xcorp-backend-post-edit-check",
+      "id": "post-edit-check",
       "type": "hook",
-      "path": "hooks/xcorp-backend/post-edit-check.sh",
+      "path": "hooks/post-edit-check.sh",
       "version": "1.0.0",
       "hash": "sha256:53d5c1fe069ec845aca54ce8767c467f18fe5b0133e2c6a95d27a670aa19df0b",
       "portable": false,
@@ -1177,9 +1177,9 @@
       "timeout_seconds": 15
     },
     {
-      "id": "xcorp-backend-clean-code-check",
+      "id": "clean-code-check",
       "type": "hook",
-      "path": "hooks/xcorp-backend/clean-code-check.sh",
+      "path": "hooks/clean-code-check.sh",
       "version": "1.0.0",
       "hash": "sha256:69a5c1f8ce84cc58dd1dc274fb27bb5fcc968a5ea59ce5fe6e2e1a3a52272242",
       "portable": false,
@@ -1204,9 +1204,9 @@
       "note": "Heuristic brace-counting check, not a parser. NOT actually registered in xcorp-backend's own .claude/settings.json as of 2026-12-17 (only detect-stack/guard-bash/post-edit-check/verify-on-stop are wired there) — its own header comment implies it's meant as a Stop hook, but it appears to be superseded by or layered with verify-on-stop.sh. Decide whether to wire it before relying on it."
     },
     {
-      "id": "xcorp-backend-verify-on-stop",
+      "id": "verify-on-stop",
       "type": "hook",
-      "path": "hooks/xcorp-backend/verify-on-stop.sh",
+      "path": "hooks/verify-on-stop.sh",
       "version": "1.0.0",
       "hash": "sha256:e09afafa3f228f47dedfbd2a0805f2376731cae08c9834ce1c881bcd5d3975bd",
       "portable": false,

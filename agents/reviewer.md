@@ -1,5 +1,5 @@
 ---
-name: xcorp-backend-reviewer
+name: reviewer
 description: Read-only reviewer for uncommitted changes in xcorp-backend. Use after coder and test-writer finish, before the user commits. Reports findings only; never edits files.
 model: claude-sonnet-5-5
 effort: high
