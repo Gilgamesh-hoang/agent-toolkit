@@ -58,6 +58,21 @@ ponytail@ponytail`. `pinned_commit` is only a record of what commit this
 repo last saw installed — `/plugin install` always takes the
 marketplace's current head, it cannot be pointed at a specific commit.
 
+## 3c. MCP servers (`registry.json`'s `mcpServers` array — reference only, never auto-install)
+
+These record the **shape** of an MCP server config (transport, command,
+which env vars or headers it needs) — never a real host, connection
+string, password or token. Do not write real values into this repo at
+any point, including in a PR, a commit message, or a "helpful" example.
+
+To actually connect one: add it to `~/.claude.json`'s `mcpServers` (or a
+project's `.mcp.json`) using `args_template`/`auth_via` as the shape, then
+fill in the real value from wherever that entry's `note` says to get it
+(a team vault, your own account settings, etc.) — ask the user if it
+doesn't say. If a `note` carries a CAVEAT (e.g. an access level or a
+database that doesn't match its own name), surface that to the user
+before suggesting they reuse the config, don't silently copy it.
+
 ## 4. Install, by type and by harness
 
 | type | Claude Code target | Codex target | Antigravity |

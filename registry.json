@@ -25,6 +25,111 @@
       "marketplace": { "name": "addy-agent-skills", "url": "https://github.com/addyosmani/agent-skills.git" }
     }
   ],
+  "mcpServers": [
+    {
+      "id": "codebase-memory-mcp",
+      "transport": "stdio",
+      "command": "codebase-memory-mcp",
+      "requires_auth": false,
+      "auth_via": null,
+      "note": "Local binary (install it, then point command at wherever it lands, e.g. a user-local bin dir). Powers the codebase-memory skill's knowledge-graph tools."
+    },
+    {
+      "id": "gitnexus",
+      "transport": "stdio",
+      "command": "npx",
+      "args_template": ["-y", "gitnexus@latest", "mcp"],
+      "requires_auth": false,
+      "auth_via": null,
+      "note": "No install needed beyond npx; works against the current repo."
+    },
+    {
+      "id": "postgres-dev",
+      "transport": "stdio",
+      "command": "postgres-mcp",
+      "args_template": ["--access-mode=restricted", "postgresql://<user>:<password>@<host>:<port>/<db>"],
+      "requires_auth": true,
+      "auth_via": "connection string in args_template",
+      "note": "Read-only (--access-mode=restricted) dev DB. Install via a Python venv (pip install postgres-mcp), then point command at the venv's binary. Get the real connection string from the team — never put it in this repo."
+    },
+    {
+      "id": "postgres-staging",
+      "transport": "stdio",
+      "command": "postgres-mcp",
+      "args_template": ["--access-mode=restricted", "postgresql://<user>:<password>@<host>:<port>/<db>"],
+      "requires_auth": true,
+      "auth_via": "connection string in args_template",
+      "note": "CAVEAT recorded 2026-12-16: this user's local config has this server's connection string pointing at a database named xcorp_prod, not a staging DB — double-check which database this actually targets before relying on the name. --access-mode=restricted (read-only) at least limits the blast radius."
+    },
+    {
+      "id": "postgres-staging-analyze",
+      "transport": "stdio",
+      "command": "postgres-mcp",
+      "args_template": ["--access-mode=unrestricted", "postgresql://<user>:<password>@<host>:<port>/<db>"],
+      "requires_auth": true,
+      "auth_via": "connection string in args_template",
+      "note": "CAVEAT: --access-mode=unrestricted (writes allowed), and this user's local config points it at the same xcorp_prod database as postgres-staging above. Treat as a production-write-capable connection; confirm target and access level before copying this config to a new machine."
+    },
+    {
+      "id": "figma-developer-mcp",
+      "transport": "stdio",
+      "command": "npx",
+      "args_template": ["-y", "figma-developer-mcp", "--stdio"],
+      "requires_auth": true,
+      "auth_via": "env:FIGMA_API_KEY",
+      "note": "Personal access token from figma.com account settings → Personal access tokens."
+    },
+    {
+      "id": "google-sheets",
+      "transport": "stdio",
+      "command": "uvx",
+      "args_template": ["--with", "mcp<2", "mcp-google-sheets"],
+      "requires_auth": true,
+      "auth_via": "env:SERVICE_ACCOUNT_PATH",
+      "note": "Google service-account JSON key file (local path, keep outside this repo) plus env:DRIVE_FOLDER_ID naming which Drive folder to scope to."
+    },
+    {
+      "id": "mongodb-dev",
+      "transport": "stdio",
+      "command": "npx",
+      "args_template": ["-y", "mongodb-mcp-server@latest"],
+      "requires_auth": true,
+      "auth_via": "env:MDB_MCP_CONNECTION_STRING",
+      "note": "CAVEAT: this user's local config also sets env:MDB_MCP_READ_ONLY=false, i.e. writes are allowed against whatever database the connection string names. Confirm that's intended before reusing this config as-is."
+    },
+    {
+      "id": "xcorp-document",
+      "transport": "http",
+      "url": "https://docs-api.xperc.com/mcp/stream",
+      "requires_auth": true,
+      "auth_via": "header:Authorization",
+      "note": "Bearer token for the internal xcorp-document service."
+    },
+    {
+      "id": "xperc-prod",
+      "transport": "http",
+      "url": "https://auto.xperc.com/mcp",
+      "requires_auth": true,
+      "auth_via": "header:Authorization",
+      "note": "Bearer token for Xperc's production automation gateway."
+    },
+    {
+      "id": "xcorp",
+      "transport": "http",
+      "url": "https://gw.xperc.com/mcp-tools/xcorp/mcp",
+      "requires_auth": true,
+      "auth_via": "header:Authorization",
+      "note": "Bearer token for the Xcorp tools gateway (OKR, tasks, leave, etc.)."
+    },
+    {
+      "id": "syrix",
+      "transport": "http",
+      "url": "https://gw.xperc.com/mcp-tools/syrix/mcp",
+      "requires_auth": true,
+      "auth_via": "header:Authorization",
+      "note": "Bearer token for the Syrix chat tools gateway."
+    }
+  ],
   "items": [
     {
       "id": "changelog-entry",
@@ -260,7 +365,7 @@
       "harness": ["claude-code"],
       "source": {
         "type": "vendored", "origin_url": null, "origin_ref": null, "license": null,
-        "note": "Generic checklist-style content with no internal/company references and no version metadata, installed 2026-07-27 — looks like a public subagent-collection template rather than self-authored. Origin not traced; flagged for the owner to confirm."
+        "note": "Confirmed by the owner (2026-12-17): installed from the internet, not self-authored. Installed 2026-07-27. Exact upstream repo still not traced — update origin_url/origin_ref if it's ever identified."
       },
       "tags": ["business-analysis", "subagent"]
     }

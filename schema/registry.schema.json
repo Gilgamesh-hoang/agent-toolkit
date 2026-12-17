@@ -14,9 +14,28 @@
       "type": "array",
       "description": "Claude Code marketplace plugins in use. Not vendored (no local content, no hash) — a plugin installs through Claude Code's own `/plugin` mechanism, which install.sh cannot drive. See INSTALL.md's Plugins section.",
       "items": { "$ref": "#/$defs/plugin" }
+    },
+    "mcpServers": {
+      "type": "array",
+      "description": "MCP servers in use, recorded as connection SHAPE ONLY: transport, command/url, and the NAMES of required env vars or headers — never actual hosts, connection strings, tokens or passwords. Those live only in each machine's own ~/.claude.json or project .mcp.json and must never be committed here.",
+      "items": { "$ref": "#/$defs/mcpServer" }
     }
   },
   "$defs": {
+    "mcpServer": {
+      "type": "object",
+      "required": ["id", "transport"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "transport": { "enum": ["stdio", "http"] },
+        "command": { "type": "string", "description": "stdio only: the binary/launcher, e.g. npx, uvx, or a local binary name. Never a machine-specific absolute path." },
+        "args_template": { "type": "array", "items": { "type": "string" }, "description": "stdio only: args with any credential/host replaced by a <placeholder>." },
+        "url": { "type": "string", "description": "http only: the endpoint. Fine to keep literal — it's not a secret by itself." },
+        "requires_auth": { "type": "boolean" },
+        "auth_via": { "type": ["string", "null"], "description": "Where the real secret goes, e.g. \"env:FIGMA_API_KEY\" or \"header:Authorization\" — the NAME only." },
+        "note": { "type": "string", "description": "What it connects to, any access-level caveat (e.g. unrestricted/writable), and where to actually get the credential." }
+      }
+    },
     "plugin": {
       "type": "object",
       "required": ["id", "plugin_ref", "version", "marketplace"],

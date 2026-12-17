@@ -44,6 +44,14 @@ marketplace plugins (ponytail, mattpocock-skills, agent-skills) — these
 aren't vendored at all, just pinned for reference; see `INSTALL.md`
 §3b for why they install differently from everything else here.
 
+There's also a top-level `mcpServers` array: the MCP servers this user
+has configured, recorded as **connection shape only** — transport,
+command, and the *names* of required env vars/headers. No host, no
+connection string, no token or password is ever stored here; see
+`INSTALL.md` §3c. A couple of entries carry a CAVEAT note (an access
+level or a target database that doesn't match the entry's own name) —
+read those before reusing a config on a new machine.
+
 ## The four artifact types
 
 | Type | Portable across harnesses? | Notes |
