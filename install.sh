@@ -48,8 +48,21 @@ for it in data["items"]:
     print("\t".join([
         it["id"], it["type"], it["path"], it["version"], it["hash"],
         str(it.get("portable", True)), ",".join(it.get("harness", [])),
+        ",".join(it.get("companions", [])),
     ]))
 PY
+}
+
+# find_item <id>: prints the matching list_items line, or nothing. Plain
+# loop instead of an associative array — bash 3.2 (macOS's default /bin/bash)
+# has no associative arrays, and this list is small enough that it doesn't matter.
+find_item() {
+  local want="$1" line id
+  for line in "${ITEMS[@]}"; do
+    id="${line%%$'\t'*}"
+    [[ "$id" == "$want" ]] && { echo "$line"; return 0; }
+  done
+  return 1
 }
 
 target_dir() {
@@ -64,37 +77,59 @@ target_dir() {
   esac
 }
 
+# link_one <tab-separated list_items line> <provider> <apply>
+link_one() {
+  local line="$1" provider="$2" apply="$3"
+  local id type path version hash portable harness companions
+  IFS=$'\t' read -r id type path version hash portable harness companions <<<"$line"
+  if [[ -n "$harness" ]] && [[ ",$harness," != *",$provider,"* ]]; then
+    echo "SKIP    $id (not listed for $provider: $harness)"
+    return
+  fi
+  local dir; dir="$(target_dir "$type" "$provider")"
+  if [[ -z "$dir" ]]; then
+    echo "SKIP    $id (no known target dir for $provider/$type)"
+    return
+  fi
+  local src="$REPO_ROOT/$path"
+  local name; [[ "$type" == "skill" ]] && name="$id" || name="$(basename "$path")"
+  local link="$dir/$name"
+  if [[ -L "$link" ]] && [[ "$(readlink "$link")" == "$src" ]]; then
+    echo "OK      $id -> $link"
+  elif [[ -e "$link" ]]; then
+    echo "EXISTS  $id -> $link (not our symlink, left untouched)"
+  else
+    echo "LINK    $id -> $link"
+    if [[ "$apply" == 1 ]]; then
+      mkdir -p "$dir"
+      ln -s "$src" "$link"
+    fi
+  fi
+  if [[ -n "$companions" ]]; then
+    local companion_id companion_line
+    IFS=',' read -ra _companion_ids <<<"$companions"
+    for companion_id in "${_companion_ids[@]}"; do
+      if companion_line="$(find_item "$companion_id")"; then
+        link_one "$companion_line" "$provider" "$apply"
+      else
+        echo "WARN    $id names companion '$companion_id' which is not in registry.json"
+      fi
+    done
+  fi
+}
+
 do_link() {
   local provider="$1" apply="$2"
-  while IFS=$'\t' read -r id type path version hash portable harness; do
-    if [[ -n "$harness" ]] && [[ ",$harness," != *",$provider,"* ]]; then
-      echo "SKIP    $id (not listed for $provider: $harness)"
-      continue
-    fi
-    local dir; dir="$(target_dir "$type" "$provider")"
-    if [[ -z "$dir" ]]; then
-      echo "SKIP    $id (no known target dir for $provider/$type)"
-      continue
-    fi
-    local src="$REPO_ROOT/$path"
-    local name; [[ "$type" == "skill" ]] && name="$id" || name="$(basename "$path")"
-    local link="$dir/$name"
-    if [[ -L "$link" ]] && [[ "$(readlink "$link")" == "$src" ]]; then
-      echo "OK      $id -> $link"
-    elif [[ -e "$link" ]]; then
-      echo "EXISTS  $id -> $link (not our symlink, left untouched)"
-    else
-      echo "LINK    $id -> $link"
-      if [[ "$apply" == 1 ]]; then
-        mkdir -p "$dir"
-        ln -s "$src" "$link"
-      fi
-    fi
-  done < <(list_items)
+  ITEMS=()
+  while IFS= read -r line; do ITEMS+=("$line"); done < <(list_items)
+  local line
+  for line in "${ITEMS[@]}"; do
+    link_one "$line" "$provider" "$apply"
+  done
 }
 
 do_status() {
-  while IFS=$'\t' read -r id type path version hash portable harness; do
+  while IFS=$'\t' read -r id type path version hash portable harness companions; do
     local src="$REPO_ROOT/$path" actual
     if [[ -d "$src" ]]; then actual="sha256:$(sha256_of_dir "$src")"; else actual="sha256:$(sha256_of "$src")"; fi
     if [[ "$actual" == "$hash" ]]; then

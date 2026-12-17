@@ -56,29 +56,36 @@ if ($Command -eq "status") {
     exit 0
 }
 
-if ($Command -eq "link") {
-    foreach ($it in $Items) {
-        if ($it.harness -and $it.harness.Count -gt 0 -and ($it.harness -notcontains $Provider)) {
-            Write-Host "SKIP    $($it.id) (not listed for $Provider)"
-            continue
-        }
-        $dir = Get-TargetDir $it.type $Provider
-        if (-not $dir) {
-            Write-Host "SKIP    $($it.id) (no known target dir for $Provider/$($it.type))"
-            continue
-        }
-        $name = if ($it.type -eq "skill") { $it.id } else { Split-Path -Leaf $it.path }
-        $link = Join-Path $dir $name
-        $src = Join-Path $RepoRoot $it.path
-        if (Test-Path $link) {
-            Write-Host "EXISTS  $($it.id) -> $link (left untouched)"
-            continue
-        }
+function Link-Item($it) {
+    if ($it.harness -and $it.harness.Count -gt 0 -and ($it.harness -notcontains $Provider)) {
+        Write-Host "SKIP    $($it.id) (not listed for $Provider)"
+        return
+    }
+    $dir = Get-TargetDir $it.type $Provider
+    if (-not $dir) {
+        Write-Host "SKIP    $($it.id) (no known target dir for $Provider/$($it.type))"
+        return
+    }
+    $name = if ($it.type -eq "skill") { $it.id } else { Split-Path -Leaf $it.path }
+    $link = Join-Path $dir $name
+    $src = Join-Path $RepoRoot $it.path
+    if (Test-Path $link) {
+        Write-Host "EXISTS  $($it.id) -> $link (left untouched)"
+    } else {
         Write-Host "LINK    $($it.id) -> $link"
         if ($Apply) {
             New-Item -ItemType Directory -Force -Path $dir | Out-Null
             New-Item -ItemType SymbolicLink -Path $link -Target $src | Out-Null
         }
     }
+    foreach ($companionId in $it.companions) {
+        $companion = $Items | Where-Object { $_.id -eq $companionId }
+        if ($companion) { Link-Item $companion }
+        else { Write-Host "WARN    $($it.id) names companion '$companionId' which is not in registry.json" }
+    }
+}
+
+if ($Command -eq "link") {
+    foreach ($it in $Items) { Link-Item $it }
     if (-not $Apply) { Write-Host "DRY RUN - pass -Apply to create symlinks" }
 }

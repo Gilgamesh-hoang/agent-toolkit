@@ -79,7 +79,12 @@
             "license": { "type": ["string", "null"] }
           }
         },
-        "tags": { "type": "array", "items": { "type": "string" } }
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "companions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Other item ids that must be installed alongside this one for it to actually work (e.g. a skill whose instructions dispatch to specific subagents by name). Claude Code has no mechanism linking a skill to the agents it calls — this is what install.sh uses to install them together instead of leaving it to be discovered by a broken Task call at runtime."
+        }
       }
     }
   }

@@ -37,6 +37,13 @@ item, check:
   tell the user why (usually: it depends on a mechanism only Claude Code
   has, like subagent `tools:`/`model:` frontmatter, or a specific MCP
   tool).
+- **`companions`** — ids of other items this one calls by name at
+  runtime (e.g. a skill that dispatches to specific subagents) and that
+  must be installed alongside it or it breaks at the first call. Claude
+  Code itself has no link between a skill and the agents it invokes —
+  `companions` is this repo's own bookkeeping for that. Install every
+  companion the same way you installed the item that named it;
+  `install.sh`/`install.ps1 link` already does this automatically.
 
 ## 3b. Plugins (`registry.json`'s `plugins` array — Claude Code only)
 

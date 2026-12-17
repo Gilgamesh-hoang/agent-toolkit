@@ -23,6 +23,10 @@
    from step 3.
 5. Add it to the table in `README.md` if it's worth someone browsing to.
 6. Run `./install.sh status` — every item should say `OK`.
+7. If this item only works because it calls another item by name at
+   runtime (a skill that dispatches to specific subagents, say), add
+   their ids to its `companions` array so `install.sh link` installs
+   them together instead of this one failing on first use elsewhere.
 
 ## Bumping an existing item
 
