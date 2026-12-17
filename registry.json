@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/registry.schema.json",
   "name": "agent-toolkit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "plugins": [
     {
       "id": "ponytail",
@@ -1093,6 +1093,142 @@
         "testing",
         "n-plus-one"
       ]
+    },
+    {
+      "id": "xcorp-backend-detect-stack",
+      "type": "hook",
+      "path": "hooks/xcorp-backend/detect-stack.sh",
+      "version": "1.0.0",
+      "hash": "sha256:aa5331724dab324663d550ecd3c9d56b787869438b43eb590ab44698e689a63d",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "event": "SessionStart",
+      "matcher": null,
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Detects Java/Spring Boot/Maven versions and libraries from pom.xml and prints a STACK PROFILE with version-gated directives into context. Self-gates on missing pom.xml, safe to install globally."
+      },
+      "tags": [
+        "spring-boot",
+        "session-start",
+        "stack-detection",
+        "bash-script"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "id": "xcorp-backend-guard-bash",
+      "type": "hook",
+      "path": "hooks/xcorp-backend/guard-bash.sh",
+      "version": "1.0.0",
+      "hash": "sha256:dd79233afcd342dc5ad273d1bb9c1eded8476faf7976113a04717ed1a7e34424",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Blocks destructive Bash commands before they run: rm -r on broad paths, git push --force/reset --hard/clean -f, mvn deploy, DROP/TRUNCATE, chmod -R 777, curl|sh."
+      },
+      "tags": [
+        "safety",
+        "bash",
+        "pre-tool-use",
+        "bash-script"
+      ],
+      "timeout_seconds": 10
+    },
+    {
+      "id": "xcorp-backend-post-edit-check",
+      "type": "hook",
+      "path": "hooks/xcorp-backend/post-edit-check.sh",
+      "version": "1.0.0",
+      "hash": "sha256:53d5c1fe069ec845aca54ce8767c467f18fe5b0133e2c6a95d27a670aa19df0b",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "event": "PostToolUse",
+      "matcher": "Edit|Write|MultiEdit",
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Scans changed lines of a just-edited file for anti-patterns (hardcoded secrets, swallowed exceptions, FetchType.EAGER, SQL concatenation, field injection, missing executor on @Async, plaintext secrets in yml, etc.) and blocks with findings for the agent to fix."
+      },
+      "tags": [
+        "spring-boot",
+        "code-quality",
+        "security",
+        "post-tool-use",
+        "bash-script"
+      ],
+      "timeout_seconds": 15
+    },
+    {
+      "id": "xcorp-backend-clean-code-check",
+      "type": "hook",
+      "path": "hooks/xcorp-backend/clean-code-check.sh",
+      "version": "1.0.0",
+      "hash": "sha256:69a5c1f8ce84cc58dd1dc274fb27bb5fcc968a5ea59ce5fe6e2e1a3a52272242",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "event": "Stop",
+      "matcher": null,
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Blocks ending the turn while a changed Java method has grown past 100 lines (compared to HEAD) or uses FetchType.EAGER."
+      },
+      "tags": [
+        "spring-boot",
+        "code-quality",
+        "stop",
+        "bash-script"
+      ],
+      "note": "Heuristic brace-counting check, not a parser. NOT actually registered in xcorp-backend's own .claude/settings.json as of 2026-12-17 (only detect-stack/guard-bash/post-edit-check/verify-on-stop are wired there) — its own header comment implies it's meant as a Stop hook, but it appears to be superseded by or layered with verify-on-stop.sh. Decide whether to wire it before relying on it."
+    },
+    {
+      "id": "xcorp-backend-verify-on-stop",
+      "type": "hook",
+      "path": "hooks/xcorp-backend/verify-on-stop.sh",
+      "version": "1.0.0",
+      "hash": "sha256:e09afafa3f228f47dedfbd2a0805f2376731cae08c9834ce1c881bcd5d3975bd",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "event": "Stop",
+      "matcher": null,
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Off by default (JAVA_HARNESS_VERIFY unset). When set to compile/test, runs mvn test-compile/test on Stop if there are uncommitted Java/config changes, and blocks the turn from ending on failure."
+      },
+      "tags": [
+        "spring-boot",
+        "verification",
+        "stop",
+        "bash-script"
+      ],
+      "timeout_seconds": 600
     }
   ]
 }

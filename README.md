@@ -36,6 +36,7 @@ agent-toolkit/
 ├── rules/<id>.md            # always-on conventions, one file each
 ├── agents/<id>.md           # Claude-Code-style subagent definitions
 ├── workflows/<id>.js        # Workflow-tool scripts (Claude Code only, see workflows/README.md)
+├── hooks/<id>.sh            # Claude Code lifecycle hook scripts (see INSTALL.md §3d — not auto-wired into settings.json)
 └── templates/               # starting points for each artifact type, including a remote-skill stub
 ```
 
@@ -52,7 +53,7 @@ connection string, no token or password is ever stored here; see
 level or a target database that doesn't match the entry's own name) —
 read those before reusing a config on a new machine.
 
-## The four artifact types
+## The five artifact types
 
 | Type | Portable across harnesses? | Notes |
 | --- | --- | --- |
@@ -60,6 +61,7 @@ read those before reusing a config on a new machine.
 | `rule` | Usually yes | Always-loaded context; keep short |
 | `agent` | Often no | Depends on the harness's subagent mechanism (tools/model frontmatter) |
 | `workflow` | Rarely | Depends on a specific orchestration engine (today: Claude Code's `Workflow` tool) |
+| `hook` | No — Claude Code only | A shell script reacting to a tool-call lifecycle event; placing the file is not enough, it must also be registered in `settings.json` (`event`/`matcher`/`timeout_seconds` on the item record it) — see `INSTALL.md` §3d |
 
 Each item's `portable` + `harness` fields in `registry.json` state this
 explicitly instead of leaving an installer to guess and silently fail.

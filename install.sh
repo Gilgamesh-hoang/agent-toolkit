@@ -12,6 +12,10 @@
 # write a .skills-lock.json entry (see schema/lock.schema.json and
 # INSTALL.md step 5) so `doctor` can watch it for drift later.
 #
+# A linked "hook" item only places the script file — it does NOT register it
+# in any settings.json. Read registry.json's event/matcher/timeout_seconds
+# fields for that item and merge the hooks block yourself (see INSTALL.md §3d).
+#
 # See INSTALL.md for the full step-by-step flow an agent should follow when
 # given only this repo's URL.
 
@@ -72,6 +76,7 @@ target_dir() {
     claude-code:rule) echo "$HOME/.claude/rules" ;;
     claude-code:agent) echo "$HOME/.claude/agents" ;;
     claude-code:workflow) echo "$HOME/.claude/workflows" ;;
+    claude-code:hook) echo "$HOME/.claude/hooks" ;;
     codex:skill) echo "$HOME/.codex/skills" ;;
     *) echo "" ;;
   esac

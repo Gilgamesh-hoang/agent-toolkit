@@ -59,8 +59,8 @@
       "required": ["id", "type", "path", "version", "hash", "portable", "harness", "source"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-        "type": { "enum": ["skill", "rule", "agent", "workflow"] },
-        "path": { "type": "string", "description": "Repo-relative path: a directory for a skill, a single file for rule/agent/workflow." },
+        "type": { "enum": ["skill", "rule", "agent", "workflow", "hook"] },
+        "path": { "type": "string", "description": "Repo-relative path: a directory for a skill, a single file for rule/agent/workflow/hook." },
         "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
         "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "See install.sh sha256_of / sha256_of_dir for exactly how this is computed." },
         "portable": { "type": "boolean", "description": "False if the content itself depends on a specific harness's tool names or mechanisms (e.g. a Claude Code subagent's tools/model frontmatter, an MCP tool reference)." },
@@ -79,6 +79,9 @@
             "license": { "type": ["string", "null"] }
           }
         },
+        "event": { "enum": ["SessionStart", "PreToolUse", "PostToolUse", "Stop", "UserPromptSubmit", "Notification", "SubagentStop", "PreCompact"], "description": "type == \"hook\" only: the Claude Code hook event this script is meant to be registered under in settings.json." },
+        "matcher": { "type": ["string", "null"], "description": "type == \"hook\" only: the tool-name regex this hook is meant to be scoped to for PreToolUse/PostToolUse (e.g. \"Bash\", \"Edit|Write|MultiEdit\"), or null for an event that isn't tool-scoped (SessionStart, Stop)." },
+        "timeout_seconds": { "type": "integer", "description": "type == \"hook\" only: the timeout this hook was registered with in its source settings.json." },
         "tags": { "type": "array", "items": { "type": "string" } },
         "companions": {
           "type": "array",

@@ -3,8 +3,9 @@
 ## Adding a new item
 
 1. Pick the type: `skill` (`skills/<id>/SKILL.md`), `rule`
-   (`rules/<id>.md`), `agent` (`agents/<id>.md`) or `workflow`
-   (`workflows/<id>.js`). Copy the matching file from `templates/`.
+   (`rules/<id>.md`), `agent` (`agents/<id>.md`), `workflow`
+   (`workflows/<id>.js`) or `hook` (`hooks/<id>.sh`). Copy the matching
+   file from `templates/`.
 2. For a skill, also add `source.json` next to `SKILL.md` — see
    "Where content comes from" below for which `type` to use.
 3. Compute its hash the same way `install.sh` does, so `status` reports
@@ -63,6 +64,28 @@ means the stored hash no longer matches, i.e. you forgot this step).
   `source.json`'s `origin_url`/`origin_ref`. Do not copy the real
   instructions into the stub — see `INSTALL.md` step 3 for what an
   installing agent does with a `remote` item.
+
+## Adding a hook
+
+A hook is a shell script Claude Code runs on a tool-call lifecycle event
+(`SessionStart`, `PreToolUse`, `PostToolUse`, `Stop`, ...). Unlike the
+other types, placing the file at its target directory is **not** enough
+for it to run — it must also be registered in a `settings.json`'s
+top-level `hooks` object. Record that registration on the item itself so
+an installing agent can reproduce it:
+
+- `event` — one of the enum values in `schema/registry.schema.json`.
+- `matcher` — the tool-name regex it's scoped to (e.g. `"Bash"`,
+  `"Edit|Write|MultiEdit"`), or `null` for an event that isn't
+  tool-scoped (`SessionStart`, `Stop`).
+- `timeout_seconds` — whatever it was registered with at the source.
+
+Make sure the file keeps its executable bit (`chmod +x` before `git add`
+if it loses it) — git stores the mode, so this only needs doing once.
+Self-gate the script on the stack it needs (e.g. exit 0 immediately if a
+marker file like `pom.xml` is missing) if you want it safe to install
+globally rather than per-project — say so in the item's `note` if you
+didn't verify that.
 
 ## Adding a Claude Code plugin reference
 

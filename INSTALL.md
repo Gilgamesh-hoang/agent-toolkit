@@ -80,6 +80,39 @@ doesn't say. If a `note` carries a CAVEAT (e.g. an access level or a
 database that doesn't match its own name), surface that to the user
 before suggesting they reuse the config, don't silently copy it.
 
+## 3d. Hooks (`type: "hook"` items — Claude Code only)
+
+A hook is a shell script bound to a Claude Code lifecycle event. Linking
+or copying the file (step 4 below) only puts it on disk — it does
+**nothing** until it's also registered in a `settings.json`'s top-level
+`hooks` object. Read the item's `event`, `matcher` and `timeout_seconds`
+fields and merge an entry shaped like this into the target
+`settings.json` (project-level `.claude/settings.json`, or
+`~/.claude/settings.json` for a global install):
+
+```json
+{
+  "hooks": {
+    "<event>": [
+      {
+        "matcher": "<matcher, omit this key entirely if null>",
+        "hooks": [
+          { "type": "command", "command": "bash \"<path to the installed .sh>\"", "timeout": <timeout_seconds> }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Merge into the existing `hooks` object — don't overwrite entries for
+other events or other matchers already there. If an item has a `note`
+flagging it as not currently wired anywhere upstream (i.e. its origin
+never actually registered it), tell the user and let them decide before
+adding it. Check the script is still executable after copying/symlinking
+(`chmod +x` if not — git preserves the mode on a symlink's target, but a
+raw copy on some systems may not).
+
 ## 4. Install, by type and by harness
 
 | type | Claude Code target | Codex target | Antigravity |
@@ -88,6 +121,7 @@ before suggesting they reuse the config, don't silently copy it.
 | rule | `~/.claude/rules/<basename>` or project `.claude/rules/` | per the project's `AGENTS.md` convention | — |
 | agent | `~/.claude/agents/<basename>` or project `.claude/agents/` | not supported | — |
 | workflow | project `.claude/workflows/<basename>` | not supported | — |
+| hook | `~/.claude/hooks/<basename>` or project `.claude/hooks/`, **plus** a `settings.json` entry — see §3d | not supported | — |
 
 Prefer a **symlink** — it can never drift from this repo:
 

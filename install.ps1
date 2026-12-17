@@ -27,6 +27,7 @@ function Get-TargetDir($Type, $Provider) {
         "claude-code:rule"     { return "$HOME\.claude\rules" }
         "claude-code:agent"    { return "$HOME\.claude\agents" }
         "claude-code:workflow" { return "$HOME\.claude\workflows" }
+        "claude-code:hook"     { return "$HOME\.claude\hooks" }
         "codex:skill"          { return "$HOME\.codex\skills" }
         default                { return $null }
     }
