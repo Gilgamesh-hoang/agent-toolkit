@@ -1,28 +1,37 @@
 {
   "$schema": "./schema/registry.schema.json",
   "name": "agent-toolkit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "plugins": [
     {
       "id": "ponytail",
       "plugin_ref": "ponytail@ponytail",
       "version": "4.8.4",
       "pinned_commit": "16f29800fd2681bdf24f3eb4ccffe38be3baec6b",
-      "marketplace": { "name": "ponytail", "url": "https://github.com/DietrichGebert/ponytail.git" }
+      "marketplace": {
+        "name": "ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail.git"
+      }
     },
     {
       "id": "mattpocock-skills",
       "plugin_ref": "mattpocock-skills@mattpocock",
       "version": "1.2.0",
       "pinned_commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
-      "marketplace": { "name": "mattpocock", "url": "https://github.com/mattpocock/skills.git" }
+      "marketplace": {
+        "name": "mattpocock",
+        "url": "https://github.com/mattpocock/skills.git"
+      }
     },
     {
       "id": "agent-skills",
       "plugin_ref": "agent-skills@addy-agent-skills",
       "version": "0.6.13",
       "pinned_commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "marketplace": { "name": "addy-agent-skills", "url": "https://github.com/addyosmani/agent-skills.git" }
+      "marketplace": {
+        "name": "addy-agent-skills",
+        "url": "https://github.com/addyosmani/agent-skills.git"
+      }
     }
   ],
   "mcpServers": [
@@ -38,7 +47,11 @@
       "id": "gitnexus",
       "transport": "stdio",
       "command": "npx",
-      "args_template": ["-y", "gitnexus@latest", "mcp"],
+      "args_template": [
+        "-y",
+        "gitnexus@latest",
+        "mcp"
+      ],
       "requires_auth": false,
       "auth_via": null,
       "note": "No install needed beyond npx; works against the current repo."
@@ -47,7 +60,10 @@
       "id": "postgres",
       "transport": "stdio",
       "command": "postgres-mcp",
-      "args_template": ["--access-mode=<restricted|unrestricted>", "postgresql://<user>:<password>@<host>:<port>/<db>"],
+      "args_template": [
+        "--access-mode=<restricted|unrestricted>",
+        "postgresql://<user>:<password>@<host>:<port>/<db>"
+      ],
       "requires_auth": true,
       "auth_via": "connection string in args_template",
       "note": "One install (pip install postgres-mcp into a venv, point command at its binary) serves every environment — dev/staging/local/prod-analysis are just different --access-mode + connection string on the same binary, not different installs. This user runs 4 named instances that way (postgres-dev, postgres-staging, postgres-local, postgres-staging-analyze); add a new one the same way instead of expecting a per-environment entry here. CAVEATS from this user's actual instances, recorded 2026-12-16 — re-verify before trusting the names on any machine: an instance named \"staging\" had its connection string pointing at a database literally named xcorp_prod, not a staging DB; and a separate \"staging-analyze\" instance ran the same target with --access-mode=unrestricted (writes allowed). Default to --access-mode=restricted and confirm the real database name before widening it."
@@ -56,7 +72,11 @@
       "id": "figma-developer-mcp",
       "transport": "stdio",
       "command": "npx",
-      "args_template": ["-y", "figma-developer-mcp", "--stdio"],
+      "args_template": [
+        "-y",
+        "figma-developer-mcp",
+        "--stdio"
+      ],
       "requires_auth": true,
       "auth_via": "env:FIGMA_API_KEY",
       "note": "Personal access token from figma.com account settings → Personal access tokens."
@@ -65,7 +85,11 @@
       "id": "google-sheets",
       "transport": "stdio",
       "command": "uvx",
-      "args_template": ["--with", "mcp<2", "mcp-google-sheets"],
+      "args_template": [
+        "--with",
+        "mcp<2",
+        "mcp-google-sheets"
+      ],
       "requires_auth": true,
       "auth_via": "env:SERVICE_ACCOUNT_PATH",
       "note": "Google service-account JSON key file (local path, keep outside this repo) plus env:DRIVE_FOLDER_ID naming which Drive folder to scope to."
@@ -74,7 +98,10 @@
       "id": "mongodb-dev",
       "transport": "stdio",
       "command": "npx",
-      "args_template": ["-y", "mongodb-mcp-server@latest"],
+      "args_template": [
+        "-y",
+        "mongodb-mcp-server@latest"
+      ],
       "requires_auth": true,
       "auth_via": "env:MDB_MCP_CONNECTION_STRING",
       "note": "CAVEAT: this user's local config also sets env:MDB_MCP_READ_ONLY=false, i.e. writes are allowed against whatever database the connection string names. Confirm that's intended before reusing this config as-is."
@@ -120,9 +147,21 @@
       "version": "1.0.0",
       "hash": "sha256:b5fa87ce2e91efacf67c90801b8f51896e8f2748fc37ee84fef0d5725b6e5a79",
       "portable": true,
-      "harness": ["claude-code", "codex", "antigravity"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
-      "tags": ["changelog", "release-notes"]
+      "harness": [
+        "claude-code",
+        "codex",
+        "antigravity"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "MIT"
+      },
+      "tags": [
+        "changelog",
+        "release-notes"
+      ]
     },
     {
       "id": "no-secrets-in-commits",
@@ -131,9 +170,20 @@
       "version": "1.0.0",
       "hash": "sha256:818b92c258545f654bed310dc6baf1c25edb092f912d239be1837b286c9e70b8",
       "portable": true,
-      "harness": ["claude-code", "codex"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
-      "tags": ["git", "security"]
+      "harness": [
+        "claude-code",
+        "codex"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "MIT"
+      },
+      "tags": [
+        "git",
+        "security"
+      ]
     },
     {
       "id": "changelog-writer",
@@ -142,9 +192,19 @@
       "version": "1.0.0",
       "hash": "sha256:18898e691bf4adc429228557c500c24e324f8c269422582be5798ffaadbb1c13",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
-      "tags": ["changelog", "subagent"]
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "MIT"
+      },
+      "tags": [
+        "changelog",
+        "subagent"
+      ]
     },
     {
       "id": "create-merge-request",
@@ -153,9 +213,19 @@
       "version": "1.0.0",
       "hash": "sha256:298ce6c211b91535e3d163bc9a1cbccbbca007f9cd715dc923dd641055f43b1a",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
-      "tags": ["gitlab", "merge-request"],
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null
+      },
+      "tags": [
+        "gitlab",
+        "merge-request"
+      ],
       "note": "Hardcodes ~/.claude/mr-creator/ — a separate engine installed outside this skill's own folder, not vendored here. Not self-contained without it."
     },
     {
@@ -165,9 +235,19 @@
       "version": "1.0.0",
       "hash": "sha256:905cd15d46c27de35756fc8d8778bc917c9890a49f8aff6aec2dd4546fb5f56d",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
-      "tags": ["xperc", "ticket"]
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null
+      },
+      "tags": [
+        "xperc",
+        "ticket"
+      ]
     },
     {
       "id": "daily-report",
@@ -176,9 +256,19 @@
       "version": "1.0.0",
       "hash": "sha256:f0c8b48c5e79107f11bfb640d904cb01e875eceac0ae045e9dcaa897e5b5213c",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
-      "tags": ["report", "standup"],
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null
+      },
+      "tags": [
+        "report",
+        "standup"
+      ],
       "note": "Reads ~/.claude/projects/*/*.jsonl — Claude Code's own session-log format, not available on other harnesses."
     },
     {
@@ -188,9 +278,20 @@
       "version": "1.0.0",
       "hash": "sha256:998d4405ecd26cef5ecef4533008a56d3a3f9559047717d37d95987156abeeda",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
-      "tags": ["playwright", "video", "qc"]
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null
+      },
+      "tags": [
+        "playwright",
+        "video",
+        "qc"
+      ]
     },
     {
       "id": "find-bug-owner",
@@ -199,9 +300,21 @@
       "version": "1.0.0",
       "hash": "sha256:d35cd825a349012e0310fa0aad2b54dd6ab65a98db3632b2799fd0d9636d4a0b",
       "portable": true,
-      "harness": ["claude-code", "codex", "antigravity"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
-      "tags": ["git", "debugging"]
+      "harness": [
+        "claude-code",
+        "codex",
+        "antigravity"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "MIT"
+      },
+      "tags": [
+        "git",
+        "debugging"
+      ]
     },
     {
       "id": "hoang-team-report-ai",
@@ -210,9 +323,19 @@
       "version": "1.0.0",
       "hash": "sha256:053599c290891d82db18bb2b8b100998cd3cbae327477378ff235da5f8b56f0f",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
-      "tags": ["report", "team"],
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null
+      },
+      "tags": [
+        "report",
+        "team"
+      ],
       "note": "A cached .xperc-token was excluded from vendoring (live credential, re-created at runtime by the skill's own auth flow)."
     },
     {
@@ -222,9 +345,23 @@
       "version": "1.0.0",
       "hash": "sha256:72b51bac6f702e97b03ecdfcdf39f66c31224acf179bac939620ece95a79c301",
       "portable": true,
-      "harness": ["claude-code", "codex", "antigravity"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
-      "tags": ["spring-boot", "jpa", "testing", "n-plus-one"]
+      "harness": [
+        "claude-code",
+        "codex",
+        "antigravity"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "MIT"
+      },
+      "tags": [
+        "spring-boot",
+        "jpa",
+        "testing",
+        "n-plus-one"
+      ]
     },
     {
       "id": "read-issue",
@@ -233,9 +370,19 @@
       "version": "1.0.0",
       "hash": "sha256:5843b3d1cdf95305e64a2ad4e05b3d2626c11aef2bdd1de958e1d4e563c84190",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
-      "tags": ["syrix", "issue"],
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null
+      },
+      "tags": [
+        "syrix",
+        "issue"
+      ],
       "note": "Cached .xperc-token/.xperc-refresh-token were excluded from vendoring (live credentials, re-created at runtime by the skill's own auth flow)."
     },
     {
@@ -245,9 +392,19 @@
       "version": "1.0.0",
       "hash": "sha256:ce1b43169be3f62fe612ca1cf91f75cfda9770e9bfe820f6077ebcd71b6a45b9",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
-      "tags": ["xperc", "ticket"],
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null
+      },
+      "tags": [
+        "xperc",
+        "ticket"
+      ],
       "note": "Cached .xperc-token/.xperc-refresh-token were excluded from vendoring (live credentials, re-created at runtime by the skill's own auth flow)."
     },
     {
@@ -257,9 +414,19 @@
       "version": "1.0.0",
       "hash": "sha256:cade5c5dd926f7eae3d8bd0ab28bb6a8fc168950c410b76ddf627049978598bf",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
-      "tags": ["report", "gitlab"],
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null
+      },
+      "tags": [
+        "report",
+        "gitlab"
+      ],
       "note": "A live config file (XPERC_JWT + GITLAB_TOKEN) was found inside this skill's own folder and excluded from vendoring — it never belongs in git. Recreate it locally per the skill's own setup instructions after linking."
     },
     {
@@ -269,9 +436,21 @@
       "version": "1.0.0",
       "hash": "sha256:d5e38e04a169131ae34707c1c550f00ae798de74a939d65e7e809ded9928da81",
       "portable": true,
-      "harness": ["claude-code", "codex", "antigravity"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
-      "tags": ["spring-boot", "testing"]
+      "harness": [
+        "claude-code",
+        "codex",
+        "antigravity"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "MIT"
+      },
+      "tags": [
+        "spring-boot",
+        "testing"
+      ]
     },
     {
       "id": "task-writer",
@@ -280,9 +459,21 @@
       "version": "1.0.0",
       "hash": "sha256:e057fc07a0d5e326342926e95bac91f9fcb246f39c324ee83b45d987f614a514",
       "portable": true,
-      "harness": ["claude-code", "codex", "antigravity"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": "MIT" },
-      "tags": ["ticket", "writing"]
+      "harness": [
+        "claude-code",
+        "codex",
+        "antigravity"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "MIT"
+      },
+      "tags": [
+        "ticket",
+        "writing"
+      ]
     },
     {
       "id": "update-desc-ticket",
@@ -291,9 +482,19 @@
       "version": "1.0.0",
       "hash": "sha256:c2c7a336abdb9bd2d866e55cc0f4eda04d221eddfd42ff06cde7e9206514bdf0",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "authored", "origin_url": null, "origin_ref": null, "license": null },
-      "tags": ["xperc", "ticket"]
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null
+      },
+      "tags": [
+        "xperc",
+        "ticket"
+      ]
     },
     {
       "id": "design-taste-frontend",
@@ -302,12 +503,20 @@
       "version": "1.0.0",
       "hash": "sha256:6574fce6b781de75e2744bc2f82262c77c8f4491bfc267cf54f23ac447f777ba",
       "portable": false,
-      "harness": ["claude-code"],
+      "harness": [
+        "claude-code"
+      ],
       "source": {
-        "type": "vendored", "origin_url": null, "origin_ref": null, "license": null,
+        "type": "vendored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
         "note": "Installed from the internet circa 2026-11-02; no attribution found in the files, origin not traced."
       },
-      "tags": ["design", "frontend"]
+      "tags": [
+        "design",
+        "frontend"
+      ]
     },
     {
       "id": "ui-ux-pro-max",
@@ -316,12 +525,20 @@
       "version": "1.0.0",
       "hash": "sha256:61e1f36f863a6047ea2b51bc6ae7da72bd572e1d3b4bfedda4f93da1d3b33990",
       "portable": false,
-      "harness": ["claude-code"],
+      "harness": [
+        "claude-code"
+      ],
       "source": {
-        "type": "vendored", "origin_url": null, "origin_ref": null, "license": null,
+        "type": "vendored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
         "note": "Installed from the internet circa 2026-11-02; no attribution found in the files, origin not traced."
       },
-      "tags": ["design", "ui-ux"]
+      "tags": [
+        "design",
+        "ui-ux"
+      ]
     },
     {
       "id": "impeccable",
@@ -330,13 +547,27 @@
       "version": "4.8.0",
       "hash": "sha256:e9514c0807f5516411d7f08b23aba6497c86b053c2829e0d9d559eaeeaf07b66",
       "portable": false,
-      "harness": ["claude-code"],
+      "harness": [
+        "claude-code"
+      ],
       "source": {
-        "type": "vendored", "origin_url": null, "origin_ref": null, "license": "Apache 2.0",
+        "type": "vendored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "Apache 2.0",
         "note": "Version and license come from the skill's own frontmatter; upstream repo URL was not recorded and is not traced. scripts/bin/ (17MB platform binary) is intentionally excluded — the skill's own launcher downloads and checksum-verifies it on first run. Installed 2026-11-02 together with 4 companion subagents listed in `companions` below."
       },
-      "tags": ["design", "frontend", "ui-ux"],
-      "companions": ["impeccable-asset-producer", "impeccable-documenter", "impeccable-finish-reviewer", "impeccable-manual-edit-applier"]
+      "tags": [
+        "design",
+        "frontend",
+        "ui-ux"
+      ],
+      "companions": [
+        "impeccable-asset-producer",
+        "impeccable-documenter",
+        "impeccable-finish-reviewer",
+        "impeccable-manual-edit-applier"
+      ]
     },
     {
       "id": "impeccable-asset-producer",
@@ -345,9 +576,20 @@
       "version": "4.8.0",
       "hash": "sha256:854a2da0f67cbe627908aa450115e83985b7d20cf2cc345adf173f228c6130b8",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "vendored", "origin_url": null, "origin_ref": null, "license": "Apache 2.0", "note": "Companion subagent of the impeccable skill, installed 2026-11-02 as one batch. Only usable alongside that skill." },
-      "tags": ["design", "subagent"]
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "vendored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "Apache 2.0",
+        "note": "Companion subagent of the impeccable skill, installed 2026-11-02 as one batch. Only usable alongside that skill."
+      },
+      "tags": [
+        "design",
+        "subagent"
+      ]
     },
     {
       "id": "impeccable-documenter",
@@ -356,9 +598,20 @@
       "version": "4.8.0",
       "hash": "sha256:6bc62a59f6fef0b749927c8d10e9849ab2411199d86d70772a86f8e83ac309f5",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "vendored", "origin_url": null, "origin_ref": null, "license": "Apache 2.0", "note": "Companion subagent of the impeccable skill, installed 2026-11-02 as one batch. Only usable alongside that skill." },
-      "tags": ["design", "subagent"]
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "vendored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "Apache 2.0",
+        "note": "Companion subagent of the impeccable skill, installed 2026-11-02 as one batch. Only usable alongside that skill."
+      },
+      "tags": [
+        "design",
+        "subagent"
+      ]
     },
     {
       "id": "impeccable-finish-reviewer",
@@ -367,9 +620,20 @@
       "version": "4.8.0",
       "hash": "sha256:c6dadef4ec009dfa9d0717579e327c9cce06463f134add271f6d7f1693621b84",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "vendored", "origin_url": null, "origin_ref": null, "license": "Apache 2.0", "note": "Companion subagent of the impeccable skill, installed 2026-11-02 as one batch. Only usable alongside that skill." },
-      "tags": ["design", "subagent"]
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "vendored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "Apache 2.0",
+        "note": "Companion subagent of the impeccable skill, installed 2026-11-02 as one batch. Only usable alongside that skill."
+      },
+      "tags": [
+        "design",
+        "subagent"
+      ]
     },
     {
       "id": "impeccable-manual-edit-applier",
@@ -378,9 +642,20 @@
       "version": "4.8.0",
       "hash": "sha256:b2d71ff0df7ed49e06dfc4acfce3d3f7eb48afa68be04763ee8c08354df50a07",
       "portable": false,
-      "harness": ["claude-code"],
-      "source": { "type": "vendored", "origin_url": null, "origin_ref": null, "license": "Apache 2.0", "note": "Companion subagent of the impeccable skill, installed 2026-11-02 as one batch. Only usable alongside that skill." },
-      "tags": ["design", "subagent"]
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "vendored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": "Apache 2.0",
+        "note": "Companion subagent of the impeccable skill, installed 2026-11-02 as one batch. Only usable alongside that skill."
+      },
+      "tags": [
+        "design",
+        "subagent"
+      ]
     },
     {
       "id": "business-analyst",
@@ -389,12 +664,435 @@
       "version": "1.0.0",
       "hash": "sha256:29323f58ff3d075f57c040c86f17e3ccf2d18089ed4cdd352f8e230429e85505",
       "portable": false,
-      "harness": ["claude-code"],
+      "harness": [
+        "claude-code"
+      ],
       "source": {
-        "type": "vendored", "origin_url": null, "origin_ref": null, "license": null,
+        "type": "vendored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
         "note": "Confirmed by the owner (2026-12-17): installed from the internet, not self-authored. Installed 2026-07-27. Exact upstream repo still not traced — update origin_url/origin_ref if it's ever identified."
       },
-      "tags": ["business-analysis", "subagent"]
+      "tags": [
+        "business-analysis",
+        "subagent"
+      ]
+    },
+    {
+      "id": "xcorp-backend-coder",
+      "type": "agent",
+      "path": "agents/xcorp-backend-coder.md",
+      "version": "1.0.0",
+      "hash": "sha256:8ad983e632c5184f429b944b03c9748bc52bdf38b7580d121f2c660c6ecee113",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "One of 4 sequential workflow subagents (planner/coder/test-writer/reviewer) authored for xcorp-backend (Spring Boot 2.7.13). Implements an approved plan in xcorp-backend (Spring Boot 2.7.13, javax.*) — production code only, no tests."
+      },
+      "tags": [
+        "spring-boot",
+        "subagent",
+        "multi-agent-workflow"
+      ]
+    },
+    {
+      "id": "xcorp-backend-planner",
+      "type": "agent",
+      "path": "agents/xcorp-backend-planner.md",
+      "version": "1.0.0",
+      "hash": "sha256:e8b80a2ef5e01a4dc8743c334b788b80ea8b807021158453bd91cd217cc30ab9",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "One of 4 sequential workflow subagents (planner/coder/test-writer/reviewer) authored for xcorp-backend (Spring Boot 2.7.13). Read-only explorer/planner for xcorp-backend; returns a 10-section Vietnamese plan for approval, never writes code."
+      },
+      "tags": [
+        "spring-boot",
+        "subagent",
+        "multi-agent-workflow"
+      ]
+    },
+    {
+      "id": "xcorp-backend-reviewer",
+      "type": "agent",
+      "path": "agents/xcorp-backend-reviewer.md",
+      "version": "1.0.0",
+      "hash": "sha256:e379b9659c2aa5af70793046a68cf7b11cba4e9d2b96fa39dd01ab20590d9b00",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "One of 4 sequential workflow subagents (planner/coder/test-writer/reviewer) authored for xcorp-backend (Spring Boot 2.7.13). Read-only reviewer for uncommitted xcorp-backend changes; reports prioritized findings in Vietnamese, never edits."
+      },
+      "tags": [
+        "spring-boot",
+        "subagent",
+        "multi-agent-workflow",
+        "code-review"
+      ]
+    },
+    {
+      "id": "xcorp-backend-test-writer",
+      "type": "agent",
+      "path": "agents/xcorp-backend-test-writer.md",
+      "version": "1.0.0",
+      "hash": "sha256:7ac46dad3d51bc09d70cc50ea67af56178d218405671f4247b0b61ac85a1e70c",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "One of 4 sequential workflow subagents (planner/coder/test-writer/reviewer) authored for xcorp-backend (Spring Boot 2.7.13). Writes and runs JUnit/Mockito tests for xcorp-backend with mandatory N+1 detection via SQLStatementCountValidator."
+      },
+      "tags": [
+        "spring-boot",
+        "subagent",
+        "testing",
+        "n-plus-one"
+      ]
+    },
+    {
+      "id": "xcorp-backend-00-hard-rules",
+      "type": "rule",
+      "path": "rules/xcorp-backend/00-hard-rules.md",
+      "version": "1.0.0",
+      "hash": "sha256:aa1fd2222806bda3aa39d9151d5add844c3d7591b67abfa34289149257f287a0",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Absolute-never list: hardcoded secrets, swallowed exceptions, destructive ops, editing applied migrations."
+      },
+      "tags": [
+        "spring-boot",
+        "security",
+        "hard-rules"
+      ]
+    },
+    {
+      "id": "xcorp-backend-01-stack-adaptive",
+      "type": "rule",
+      "path": "rules/xcorp-backend/01-stack-adaptive.md",
+      "version": "1.0.0",
+      "hash": "sha256:1f6b3b31dbf006b5df93e459f876603f8d3067c74716b842d5995428d77cddef",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Version-gated Java 17 / Spring Boot 2.7 / Maven syntax and library rules, keyed off the detected stack profile."
+      },
+      "tags": [
+        "spring-boot",
+        "java"
+      ]
+    },
+    {
+      "id": "xcorp-backend-20-solid-patterns",
+      "type": "rule",
+      "path": "rules/xcorp-backend/20-solid-patterns.md",
+      "version": "1.0.0",
+      "hash": "sha256:6f940bc12d338d8a00a6e006d9d1b890b301be07baaee87b45f8f067d31b8ce5",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Layering (controller/service/domain/repository), SOLID checklist with violation signals, forbidden anti-patterns."
+      },
+      "tags": [
+        "spring-boot",
+        "architecture",
+        "solid"
+      ]
+    },
+    {
+      "id": "xcorp-backend-30-security",
+      "type": "rule",
+      "path": "rules/xcorp-backend/30-security.md",
+      "version": "1.0.0",
+      "hash": "sha256:f62fd035dc75dfcbbf84d8c0f5256ad5e0d534b4e95af7905ca8da6bd26efaa1",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "OWASP Top 10 + API Security Top 10 checklist: injection, authZ/IDOR, CSRF/CORS, secrets, headers."
+      },
+      "tags": [
+        "spring-boot",
+        "security",
+        "owasp"
+      ]
+    },
+    {
+      "id": "xcorp-backend-40-api-performance",
+      "type": "rule",
+      "path": "rules/xcorp-backend/40-api-performance.md",
+      "version": "1.0.0",
+      "hash": "sha256:0c3dba2a65c8083490d951338e08fb00512fd4b6874d952892b20b0af83529b1",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Mandatory API/job performance budget: round-trip query count, pagination, timeouts, resilience, REST design."
+      },
+      "tags": [
+        "spring-boot",
+        "performance",
+        "rest"
+      ]
+    },
+    {
+      "id": "xcorp-backend-42-concurrency-memory",
+      "type": "rule",
+      "path": "rules/xcorp-backend/42-concurrency-memory.md",
+      "version": "1.0.0",
+      "hash": "sha256:7445e54d9c96bee0b6ca01dce4a39549a317dbf3dabb657eae862b1a422fe7a0",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Thread-safety, executor/async rules, and memory-leak sources to avoid (ThreadLocal, static collections, unclosed I/O)."
+      },
+      "tags": [
+        "spring-boot",
+        "concurrency",
+        "memory"
+      ]
+    },
+    {
+      "id": "xcorp-backend-43-cache-io-storage",
+      "type": "rule",
+      "path": "rules/xcorp-backend/43-cache-io-storage.md",
+      "version": "1.0.0",
+      "hash": "sha256:293cb28319f4d55064fb04550dfeea1454367819e46bb24b5806d43ec63742fc",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Cache TTL/key rules, I/O streaming, HTTP client reuse, idempotent messaging, object storage conventions."
+      },
+      "tags": [
+        "spring-boot",
+        "cache",
+        "messaging"
+      ]
+    },
+    {
+      "id": "xcorp-backend-60-xcorp-schema",
+      "type": "rule",
+      "path": "rules/xcorp-backend/60-xcorp-schema.md",
+      "version": "1.0.0",
+      "hash": "sha256:db2df5044b06c192ed719cd670549afcbf3e8a9ac4812c0af23785db56dac96b",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "xcorp project's Postgres/Liquibase schema rules: changeset numbering, rollback-with-backup, expand/migrate/contract. Supersedes the shorter, partly stale liquibase.md (which wrongly suggested testing Liquibase locally against what is actually a shared dev DB)."
+      },
+      "tags": [
+        "spring-boot",
+        "liquibase",
+        "database",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "xcorp-backend-naming",
+      "type": "rule",
+      "path": "rules/xcorp-backend/naming.md",
+      "version": "1.0.0",
+      "hash": "sha256:96d4f5e5eb32d148639eb16fdb11411fb5774262028e302ffc7e36b35635ad3e",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Name every symbol by business meaning, never by UI/presentation words — unique angle not covered by 10-clean-code.md's generic naming table."
+      },
+      "tags": [
+        "naming",
+        "domain-modeling"
+      ]
+    },
+    {
+      "id": "xcorp-backend-workflow",
+      "type": "rule",
+      "path": "rules/xcorp-backend/workflow.md",
+      "version": "1.0.0",
+      "hash": "sha256:42f42a33c89b9f4d78c1da21513f46ea8b3831befb29ed050d4ab6468d5f1b29",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Multi-agent orchestration flow (planner->coder->test-writer->reviewer) specific to xcorp-backend's worktree/Liquibase setup."
+      },
+      "tags": [
+        "multi-agent-workflow",
+        "orchestration"
+      ]
+    },
+    {
+      "id": "xcorp-backend-10-clean-code",
+      "type": "rule",
+      "path": "rules/xcorp-backend/10-clean-code.md",
+      "version": "1.0.0",
+      "hash": "sha256:ff42c2d75b082a02f17978a51ea968ce81e2269e305674fd2a8fb1f36aee96a4",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Clean Code/Java convention rules. MERGED: folds in performance.md's one rule not stated elsewhere (no record/nested class declared inside @Service/@Component/@RestController) — performance.md itself was retired as a near-duplicate of this file plus 20-solid-patterns.md, 41-database.md and 42-concurrency-memory.md."
+      },
+      "tags": [
+        "spring-boot",
+        "clean-code",
+        "java"
+      ]
+    },
+    {
+      "id": "xcorp-backend-15-exception-handling",
+      "type": "rule",
+      "path": "rules/xcorp-backend/15-exception-handling.md",
+      "version": "1.0.0",
+      "hash": "sha256:b4c1ac437facb35c752940edb6b6da704f2a16a6cad30a7412f91912097127df",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Exception design/performance/transaction/REST-mapping rules. MERGED: folds in error-handling.md's xcorp-specific conventions (BusinessException(ErrorMessage.X), ERR_{PREFIX}_{NNNN} codes, findById.orElseThrow pattern) and keeps its HTTP 406 access-denied override, which contradicts this file's own generic 403 mapping but matches the xcorp-backend-reviewer agent's checklist, so 406 is the confirmed real convention. error-handling.md was retired as redundant once merged."
+      },
+      "tags": [
+        "spring-boot",
+        "exception-handling",
+        "error-handling"
+      ]
+    },
+    {
+      "id": "xcorp-backend-41-database",
+      "type": "rule",
+      "path": "rules/xcorp-backend/41-database.md",
+      "version": "1.0.0",
+      "hash": "sha256:7a83505373b8a60de17d59ccbc561530e2f3f1fa43378c3d10fa5067bb709bfa",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Query/JPA/transaction/locking rules. MERGED: folds in data-access.md's repository-pattern conventions (EntityGraphJpaRepository + QueryDslRepository base, OptionalBooleanBuilder, soft-delete AndDeletedFalse, BlazeBitRepository for CTEs) as a new subsection — these were project-specific details data-access.md had that this file lacked. data-access.md was retired once merged."
+      },
+      "tags": [
+        "spring-boot",
+        "jpa",
+        "database",
+        "querydsl"
+      ]
+    },
+    {
+      "id": "xcorp-backend-50-testing",
+      "type": "rule",
+      "path": "rules/xcorp-backend/50-testing.md",
+      "version": "1.0.0",
+      "hash": "sha256:f1a7afe8ee96bf7ac6b38745abd719c60d6d91f8dab662fa0a6d7a862c2bef27",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "authored",
+        "origin_url": null,
+        "origin_ref": null,
+        "license": null,
+        "note": "Dev-test scope, coverage and mandatory N+1 rules. MERGED: folds in testing.md's operational content (delegate test-writing to the test-writer subagent, concrete N+1 test templates and Testcontainers caveat, the isolated-single-test-run recipe for a broken test module). testing.md was retired as redundant once merged — both files stated \"N+1 is mandatory\" at different detail levels."
+      },
+      "tags": [
+        "spring-boot",
+        "testing",
+        "n-plus-one"
+      ]
     }
   ]
 }
