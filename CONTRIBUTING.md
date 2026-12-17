@@ -22,7 +22,9 @@
 4. Add the entry to `registry.json` (validate against
    `schema/registry.schema.json`) with `version: "1.0.0"` and the hash
    from step 3.
-5. Add it to the table in `README.md` if it's worth someone browsing to.
+5. Add a line for it under the matching `<details>` block in `README.md`'s
+   Index section (id, version, path, one-line description) — keep the
+   list alphabetical within its block.
 6. Run `./install.sh status` — every item should say `OK`.
 7. If this item only works because it calls another item by name at
    runtime (a skill that dispatches to specific subagents, say), add
