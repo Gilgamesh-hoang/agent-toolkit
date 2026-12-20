@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/registry.schema.json",
   "name": "agent-toolkit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "plugins": [
     {
       "id": "ponytail",
@@ -275,8 +275,8 @@
       "id": "demo-video",
       "type": "skill",
       "path": "skills/demo-video",
-      "version": "1.0.0",
-      "hash": "sha256:998d4405ecd26cef5ecef4533008a56d3a3f9559047717d37d95987156abeeda",
+      "version": "1.2.0",
+      "hash": "sha256:13f5a995b5f22da763c103c93a30d8ec84cc3f5f44943dee3b9f3b4813196275",
       "portable": false,
       "harness": [
         "claude-code"

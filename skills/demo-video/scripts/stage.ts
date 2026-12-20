@@ -1,5 +1,5 @@
 import { chromium, type Browser, type BrowserContext, type Locator, type Page } from '@playwright/test';
-import { mkdirSync, renameSync } from 'node:fs';
+import { mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,6 +19,9 @@ export interface DemoConfig {
     /** CSS that hides UI noise that must not be on tape (cookie / notification banners, chat widgets). */
     hideCss?: string;
     cursorColor?: string;
+    /** Color of the `highlight()` ring. Default red (same as `cursorColor`); a hollow ring held for ~1.5s reads
+     * differently from the solid cursor dot and its brief click ripple, so sharing the color is fine. */
+    highlightColor?: string;
     /** Browser locale, e.g. `en-US`. The captions are independent of it. */
     locale?: string;
 }
@@ -51,21 +54,43 @@ const paint = (page: Page) =>
             }),
     );
 
-const overlay = () => `
+const overlay = () => {
+    const cursorColor = cfg.cursorColor ?? '#e53935';
+    const highlightColor = cfg.highlightColor ?? '#e53935';
+    return `
   const cursor = document.createElement('div');
-  cursor.style.cssText = 'position:fixed;z-index:2147483647;width:20px;height:20px;border-radius:50%;background:${cfg.cursorColor ?? '#e53935'};border:2px solid #fff;box-shadow:0 0 0 1px #0004;pointer-events:none;transform:translate(-50%,-50%);left:-50px;top:-50px';
+  cursor.style.cssText = 'position:fixed;z-index:2147483647;width:20px;height:20px;border-radius:50%;background:${cursorColor};border:2px solid #fff;box-shadow:0 0 0 1px #0004;pointer-events:none;transform:translate(-50%,-50%);left:-50px;top:-50px';
+  const ripple = document.createElement('div');
+  ripple.style.cssText = 'position:fixed;z-index:2147483647;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:3px solid ${cursorColor};pointer-events:none;opacity:0;left:-999px;top:-999px';
+  const rippleStyle = document.createElement('style');
+  rippleStyle.textContent = '@keyframes __demoRipple{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.2);opacity:0}}';
   const caption = document.createElement('div');
   caption.style.cssText = 'position:fixed;z-index:2147483647;left:50%;bottom:24px;transform:translateX(-50%);max-width:92vw;text-align:center;background:#000d;color:#fff;padding:10px 18px;border-radius:10px;font:600 17px/1.35 system-ui;opacity:0;transition:opacity .25s;pointer-events:none';
   if (innerWidth < 500) { caption.style.bottom = 'auto'; caption.style.top = '14px'; caption.style.font = '600 14px/1.3 system-ui'; caption.style.padding = '7px 12px'; }
+  const hl = document.createElement('div');
+  hl.style.cssText = 'position:fixed;z-index:2147483646;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .2s;animation:__demoPulse 1.2s ease-in-out infinite';
+  const hlStyle = document.createElement('style');
+  hlStyle.textContent = '@keyframes __demoPulse{0%,100%{box-shadow:0 0 0 3px #fff,0 0 0 6px ${highlightColor},0 0 16px 4px ${highlightColor}}50%{box-shadow:0 0 0 3px #fff,0 0 0 9px ${highlightColor},0 0 28px 10px ${highlightColor}}}';
   const hide = document.createElement('style');
   hide.textContent = ${JSON.stringify(cfg.hideCss ?? '')};
-  const mount = () => document.body && document.body.append(cursor, caption, hide);
+  const mount = () => document.body && document.body.append(cursor, ripple, rippleStyle, caption, hl, hlStyle, hide);
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', mount) : mount();
   addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; }, true);
-  addEventListener('mousedown', () => { cursor.style.transform = 'translate(-50%,-50%) scale(.7)'; }, true);
+  addEventListener('mousedown', e => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(.7)';
+    ripple.style.animation = 'none';
+    ripple.style.left = e.clientX + 'px';
+    ripple.style.top = e.clientY + 'px';
+    ripple.style.opacity = '1';
+    void ripple.offsetWidth;
+    ripple.style.animation = '__demoRipple .5s ease-out forwards';
+  }, true);
   addEventListener('mouseup', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; }, true);
   window.__say = t => { caption.textContent = t; caption.style.opacity = t ? 1 : 0; };
+  window.__highlight = (x, y, w, h) => { hl.style.left = x + 'px'; hl.style.top = y + 'px'; hl.style.width = w + 'px'; hl.style.height = h + 'px'; hl.style.opacity = '1'; };
+  window.__clearHighlight = () => { hl.style.opacity = '0'; };
 `;
+};
 
 export async function launch(): Promise<Browser> {
     mkdirSync(rawDir(), { recursive: true });
@@ -111,6 +136,8 @@ export interface Scene {
     click(target: Locator): Promise<void>;
     /** Click the field, then type like a person. */
     type(target: Locator, text: string): Promise<void>;
+    /** Pulse a red ring around the element for `holdMs` (default 1500) without clicking it — "look here". */
+    highlight(target: Locator, holdMs?: number): Promise<void>;
     pause(ms: number): Promise<void>;
     /** Close the context so the video is flushed, and return the final .webm path. */
     finish(): Promise<string>;
@@ -145,6 +172,16 @@ export async function scene(browser: Browser, options: SceneOptions): Promise<Sc
     });
     await context.addInitScript(overlay());
     const page = await context.newPage();
+    // Caught silently here, not failed on: a spinner's transient 401 or a blocked analytics beacon is not
+    // the bug a demo video is meant to surface. They land in `<name>.issues.log` for a human to triage.
+    const issues: string[] = [];
+    page.on('pageerror', (e) => issues.push(`[pageerror] ${e.message}`));
+    page.on('console', (msg) => {
+        if (msg.type() === 'error') issues.push(`[console] ${msg.text()}`);
+    });
+    page.on('response', (res) => {
+        if (res.status() >= 400) issues.push(`[http ${res.status()}] ${res.request().method()} ${res.url()}`);
+    });
     await paint(page);
     if (options.startAt) await page.goto(`${cfg.baseUrl}${options.startAt}`, { waitUntil: 'commit' });
 
@@ -169,6 +206,18 @@ export async function scene(browser: Browser, options: SceneOptions): Promise<Sc
             await click(target);
             await page.keyboard.type(text, { delay: 80 });
         },
+        highlight: async (target, holdMs) => {
+            await target.scrollIntoViewIfNeeded();
+            const box = await target.boundingBox();
+            if (!box) throw new Error('Target has no bounding box');
+            const pad = 6;
+            await page.evaluate(
+                ([x, y, w, h]) => (window as unknown as { __highlight(x: number, y: number, w: number, h: number): void }).__highlight(x, y, w, h),
+                [box.x - pad, box.y - pad, box.width + pad * 2, box.height + pad * 2] as [number, number, number, number],
+            );
+            await pause(holdMs ?? 1500);
+            await page.evaluate(() => (window as unknown as { __clearHighlight(): void }).__clearHighlight());
+        },
         finish: async () => {
             const video = page.video();
             let endsAt = 0;
@@ -178,6 +227,11 @@ export async function scene(browser: Browser, options: SceneOptions): Promise<Sc
                 await page.waitForTimeout(200);
             }
             await context.close();
+            if (issues.length) {
+                const log = join(outDir(), `${options.name}.issues.log`);
+                writeFileSync(log, issues.join('\n'));
+                console.warn(`ISSUES  ${options.name}: ${issues.length} console/network error(s) — see ${log}`);
+            }
             if (!video) return '';
             const dest = join(outDir(), `${options.name}.webm`);
             renameSync(await video.path(), dest);

@@ -38,7 +38,7 @@ const dir = isAbsolute(project) ? project : join(home, project);
 for (const d of ['support', 'specs', 'out']) mkdirSync(join(dir, d), { recursive: true });
 
 const put = (from, to) => existsSync(to) || copyFileSync(from, to);
-for (const f of ['stage.ts', 'compose.ts', 'merge.ts', 'sheet.mjs', 'sync-test.ts']) put(join(skill, 'scripts', f), join(dir, 'support', f));
+for (const f of ['stage.ts', 'compose.ts', 'merge.ts', 'sheet.mjs', 'sync-test.ts', 'probe.ts']) put(join(skill, 'scripts', f), join(dir, 'support', f));
 put(join(skill, 'templates/project.ts'), join(dir, 'support/project.ts'));
 put(join(skill, 'templates/spec.ts'), join(dir, 'specs/_template.ts'));
 if (!existsSync(join(dir, '.gitignore'))) writeFileSync(join(dir, '.gitignore'), 'out/\nnode_modules\n');
@@ -54,7 +54,8 @@ if (!existsSync(join(nm, '@playwright/test'))) {
     console.log(`node_modules -> ${found}`);
   } else {
     const run = (c) => spawnSync(c, { cwd: dir, shell: true, stdio: 'inherit' });
-    run('npm init -y'); run('npm i -D @playwright/test');
+    // `npm init -y` writes "type": "commonjs", which breaks every import/export in support/*.ts and specs/*.ts.
+    run('npm init -y'); run('npm pkg set type=module'); run('npm i -D @playwright/test');
   }
 }
 spawnSync('npx playwright install chromium', { cwd: dir, shell: true, stdio: 'inherit' });

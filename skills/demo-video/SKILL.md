@@ -31,7 +31,7 @@ catalog and an optional merged review video. Everything is scripted, so a bad ta
    `~/.demo-video/config.json` and reused for every later project. The user can change it any time by re-running with a new `--home`.
 4. **Set up the workdir** (once per project): `node ~/.claude/skills/demo-video/scripts/setup.mjs <project> [--home <dir>]`.
    Add `--node-modules <dir>` to reuse an existing Playwright install; otherwise it reuses the one resolvable from the
-   current folder or installs it. It copies `support/{stage,compose,merge,sync-test}.ts`, `sheet.mjs`, a `project.ts` and a spec
+   current folder or installs it. It copies `support/{stage,compose,merge,sync-test,probe}.ts`, `sheet.mjs`, a `project.ts` and a spec
    template, writes `.gitignore` (`out/`), and installs chromium. Then edit `support/project.ts`: base URL,
    roles → accounts, `login`, `hideCss`. Needs Node ≥ 22.6 (`--experimental-strip-types`) or ≥ 23.6, and ffmpeg on PATH.
 5. **Plan.** Write `PLAN.md`: a table `video → feature/FR → actors → required data state`. One video = one story,
@@ -39,14 +39,18 @@ catalog and an optional merged review video. Everything is scripted, so a bad ta
 6. **Data setup is separate from recording.** Seed/reset with scripts, API calls, DB tools or `scene(..., {record:false})`;
    the tape starts only after the app is in the state the story needs. A story that depends on state a previous video
    destroys (lock, reset) goes last or gets its own reset step.
-7. **Probe before scripting.** Selectors guessed from memory fail. Read the component source for `data-testid` / roles /
-   exact labels, or open the page headless and dump text. Do this per screen; it is faster than failed 60 s takes.
+7. **Probe before scripting.** Selectors guessed from memory fail. Run `node support/probe.ts <path> [who]` — it signs
+   in (if `who` given), opens the page, and dumps every interactive element's tag/role, accessible name and
+   `data-testid`. Do this per screen; it is faster than failed 60 s takes. Read the component source instead when the
+   page needs state `probe.ts` cannot reach (a modal opened by a prior action, a drag target).
 8. **Write the spec** from `specs/_template.ts` (see "Spec rules"), run `node specs/Vnn-topic.ts` from the workdir.
 9. **Verify by looking.** `node support/sheet.mjs out/Vnn.mp4 6` then `Read` the PNG. Check: it ends on the intended
    state, captions match what is on screen, no spinner opening, no error toast, cursor visible. Fix and re-record.
    `ffprobe` duration alone proves nothing. For multi-actor takes, compare BOTH halves **at the same timestamp**: the effect
    on one screen must appear after the click that causes it on the other, never before. Checking each half on its own
-   misses a time shift.
+   misses a time shift. Also check the terminal/`out/` for `<name>.issues.log` — every console error, uncaught
+   exception and HTTP ≥400 response during the take is captured automatically, even ones that never show a visible
+   toast; a clean-looking video with a non-empty log is still worth reporting.
 10. **Compose** multi-actor takes (`sideBySide([left, right], name)`, which time-aligns them), convert single webm with `toMp4`, then delete
    the `.webm` files so only mp4 remain.
 11. **Catalog.** Write `VIDEOS.md`: table `video | file | duration | what it shows | roles | FR covered`, a
@@ -77,6 +81,12 @@ catalog and an optional merged review video. Everything is scripted, so a bad ta
 - **Actions that are valid only in some states** (e.g. an audit lookup after a lock): confirm the precondition in the
   data state, or the scene shows "no data" and has to be cut.
 - **Viewport sizes**: desktop 1280×720, phone 390×844 (`PHONE`). Side-by-side scales both to 720 high.
+- **Drawing attention without clicking**: `highlight(target, holdMs?)` pulses a red ring around an element (default
+  1500 ms) — use it for "look at this number/badge" moments the caption alone would leave the viewer hunting for.
+  It does not click, so pair it with `say()` for context; on a dense screen call it before the caption so the ring is
+  already visible when the text appears. Every real click (through `click()`, `type()`, or a direct Playwright
+  `.click()`) already shows its own expanding red ripple at the click point — no extra call needed to mark "this was
+  just clicked".
 - Unreadable/ambiguous take → trim the good part (`trim`) and re-record only the tail, then `join2`.
 
 ## Output location (chosen once by the user, same layout on macOS and Windows)
@@ -100,7 +110,8 @@ catalog and an optional merged review video. Everything is scripted, so a bad ta
 ## Deliverable to the user
 
 Report in the user's language: the final path(s), duration, size, which stories were NOT covered and why, and any
-bugs/oddities found while recording (with the exact screen and caption timestamp). Do not claim full coverage unless the
+bugs/oddities found while recording (with the exact screen and caption timestamp) — cross-check against any
+`<name>.issues.log` files in `out/`, not just what was visible on screen. Do not claim full coverage unless the
 catalog shows each acceptance criterion mapped to a video.
 
 ## Reference
