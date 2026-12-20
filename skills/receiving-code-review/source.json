@@ -1,0 +1,7 @@
+{
+  "type": "vendored",
+  "origin_url": "https://github.com/obra/superpowers",
+  "origin_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "license": "MIT",
+  "note": "From skills/receiving-code-review at superpowers v7.1.0 (Jesse Vincent, MIT). Modified: 'your human partner' reworded to 'the user'; Vietnamese examples of performative agreement; GitHub thread-reply section replaced by an 'In this workflow' section (reviewer-agent findings, GitLab MR threads, replies drafted for the user). Not verified on Codex or Antigravity."
+}

@@ -1,0 +1,7 @@
+{
+  "type": "vendored",
+  "origin_url": "https://github.com/obra/superpowers",
+  "origin_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "license": "MIT",
+  "note": "Copied unmodified from skills/verification-before-completion at superpowers v7.1.0 (Jesse Vincent, MIT). Not verified on Codex or Antigravity."
+}

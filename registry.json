@@ -570,6 +570,52 @@
       ]
     },
     {
+      "id": "receiving-code-review",
+      "type": "skill",
+      "path": "skills/receiving-code-review",
+      "version": "1.0.0",
+      "hash": "sha256:77e2198647b3759f2f896f68ffadf8e298a3d8f0d496047f0ffae8ecace065f3",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "vendored",
+        "origin_url": "https://github.com/obra/superpowers",
+        "origin_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "license": "MIT",
+        "note": "From skills/receiving-code-review at superpowers v7.1.0 (Jesse Vincent, MIT). Modified: 'your human partner' reworded to 'the user'; Vietnamese examples of performative agreement; GitHub thread-reply section replaced by an 'In this workflow' section (reviewer-agent findings, GitLab MR threads, replies drafted for the user). Not verified on Codex or Antigravity."
+      },
+      "tags": [
+        "code-review",
+        "multi-agent-workflow",
+        "gitlab"
+      ]
+    },
+    {
+      "id": "verification-before-completion",
+      "type": "skill",
+      "path": "skills/verification-before-completion",
+      "version": "1.0.0",
+      "hash": "sha256:7eb080a9bdab06f7e5033271fb868a4272bba9be6be2fc0e39cb15aa54556559",
+      "portable": false,
+      "harness": [
+        "claude-code"
+      ],
+      "source": {
+        "type": "vendored",
+        "origin_url": "https://github.com/obra/superpowers",
+        "origin_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "license": "MIT",
+        "note": "Copied unmodified from skills/verification-before-completion at superpowers v7.1.0 (Jesse Vincent, MIT). Not verified on Codex or Antigravity."
+      },
+      "tags": [
+        "verification",
+        "quality-gate",
+        "multi-agent-workflow"
+      ]
+    },
+    {
       "id": "impeccable-asset-producer",
       "type": "agent",
       "path": "agents/impeccable-asset-producer.md",
