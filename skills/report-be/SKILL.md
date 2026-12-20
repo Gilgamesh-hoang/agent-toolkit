@@ -112,11 +112,10 @@ bash "$HOME/.claude/report-be/daily-report.sh" repos
 bash "$HOME/.claude/report-be/daily-report.sh" report [--date YYYY-MM-DD | --from A --to B] [--repos p1,p2]
 ```
 Xu ly output:
-- **`JWT_EXPIRED`** (exit 3) -> engine dung chung token voi skill read-ticket
-  (`~/.claude/skills/read-ticket/.xperc-token` + `.xperc-refresh-token`, uu tien thu muc
-  daily-task-report neu co) va TU doi access token bang refresh token khi het han/sap het han.
-  Chi khi refresh token cung het han moi hien `JWT_EXPIRED`: bao nguoi dung TU chay
-  `bash ~/.claude/skills/read-ticket/xperc-refresh-token.sh` (nhap mat khau), KHONG xin/go mat khau.
+- **`JWT_EXPIRED`** (exit 3) -> engine doc token tu `~/.claude/report-be/.xperc-token` + `.xperc-refresh-token`
+  (neu chua co thi dung tam token cua skill daily-task-report / read-ticket) va TU doi access token bang
+  refresh token khi het han/sap het han. Chi khi refresh token cung het han moi hien `JWT_EXPIRED`: bao nguoi
+  dung TU chay `bash ~/.claude/report-be/xperc-refresh-token.sh` (nhap mat khau), KHONG xin/go mat khau.
   Neu khong co file token thi engine dung `XPERC_JWT` trong config (set-jwt nhu cu).
 - **`ERROR`** -> bao nguyen van cho nguoi dung, dung lai.
 - **`OK_REPORT`** -> sang Buoc 4.
@@ -131,6 +130,56 @@ Xu ly output:
 - Hoi nguoi dung co muon chinh gi khong (sua `Issue`, xoa bot MR khong muon bao,
   them task ke hoach ngay mai chua co tren he thong...). Neu co -> in lai ban da
   sua trong code block moi. **Van KHONG gui di dau.**
+
+## Weekly report (thu 6 10h) — "report tuan", "weekly report", "tuan vua roi lam gi"
+
+Day la dinh dang weekly DUY NHAT dung khi nguoi dung noi weekly/report tuan: cau van ngan, khong link,
+khong Issue/PR/Bat cap. (Che do `--from/--to` link-only o tren khong dung cho viec nay.)
+
+1. Tuan nay = thu Hai -> hom nay. Chay (them `--repos` neu can, nhu Buoc 2):
+   ```
+   bash "$HOME/.claude/report-be/week-notes.sh" --from <thu Hai> --to <hom nay>
+   ```
+   Moi task in: key, progress, `name`, `status`, `description` (400 ky tu dau).
+2. Hoi link tuan sau: task chua 100% tu buoc 1 tu dong vao "Tuan sau". Dung AskUserQuestion
+   hien cua so cho nguoi dung dan link/key task se lam tuan sau (2 lua chon: "Dan link task" — nguoi dung
+   nhap o Other, nhieu link cach nhau dau cach/xuong dong; "De trong, toi tu dien"). Co link thi chay:
+   ```
+   bash "$HOME/.claude/report-be/week-notes.sh" --keys "<link1> <link2> ..."
+   ```
+   De trong thi KHONG bia them viec: sau cac task chua xong, them dung 1 dong `- ` de nguoi dung tu dien tay.
+3. Viet NHAP, chi 2 muc:
+   ```text
+   Tuan nay:
+   - <1 dong/viec>
+   Tuan sau:
+   - <1 dong/viec>
+   ```
+   - Moi dong: tieng Viet, noi viec LAM DUOC gi theo y chinh, KHONG liet ke het chi tiet. Khong ma ticket,
+     khong link, khong tien to `[Syrix Chat]`.
+   - **Dung chu cua nguoi noi, khong dung chu cua task.** Doc title/description de HIEU viec, roi dien dat lai
+     nhu dang noi. Vd task "Let Workspace policy control bot message deletion" -> "cho chinh duoc quyen xoa
+     tin nhan bot". Dich sang tieng Viet doi thuong, khong de nguyen cau tieng Anh cua task.
+   - **Bot chi tiet, nghe nhu noi chu khong phai doc danh sach.** Nhieu task cung mach (vd 7 quyen cua
+     Workspace) gop thanh 1 dong y chinh, vd "lam xong phan lon cac quyen cua Workspace, con Primary Owner".
+     1 dong khong liet ke qua ~2-3 y.
+   - **Dung ten goi than thuoc**: "may cai quyen", "trang Permissions", "kenh mac dinh", thay vi mo ta day du.
+   - **Cau dai ngan khong deu**: xen cau rat ngan ("xong roi", "con dang lam") voi cau dai hon. Khong dong nao
+     cung cung do dai/cau truc.
+   - Giong NGUOI noi, tu nhien: CHI 1-2 dong trong ca report co "em" (vd "em lam phan...", "em chinh lai..."),
+     con lai bat dau thang bang dong tu hoac ten viec ("fix loi...", "them quyen...", "lam not phan...").
+     KHONG dong nao cung mo dau bang "em".
+   - Khong dau cau cuoi dong, chu dau dong KHONG viet hoa (tru ten rieng/viet tat nhu Workspace, OKR, MCP),
+     khong dung dau ngoac don `(...)`.
+   - Gop cac task cung 1 mach viec thanh 1 dong. Task chua xong noi bang loi ("dang lam do", "chua xong"),
+     khong dung "(dang lam)".
+   - Khong chac task lam gi (description trong/mo ho) -> hoi nguoi dung, dung doan.
+4. Tra nhap trong code block. CEO yeu cau nguoi dung TU VIET, khong dung AI: noi ro day chi la nhap de
+   nguoi dung viet lai bang giong cua minh truoc khi gui. KHONG gui di dau.
+
+Skill doc task bang `read-task.sh` + `xperc-refresh-token.sh` nam ngay trong `~/.claude/report-be/`
+(khong phu thuoc skill read-ticket). May moi: chay `install.sh`, roi `bash ~/.claude/report-be/xperc-refresh-token.sh`
+de dang nhap 1 lan. Can them `jq`.
 
 ## Cap nhat secret / config
 

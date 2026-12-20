@@ -10,8 +10,10 @@ SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST="$HOME/.claude/report-be"
 
 mkdir -p "$DEST"
-cp -f "$SRC_DIR/daily-report.sh" "$DEST/daily-report.sh"
-echo "Engine -> $DEST/daily-report.sh"
+for f in daily-report.sh week-notes.sh read-task.sh xperc-refresh-token.sh; do
+  cp -f "$SRC_DIR/$f" "$DEST/$f"; chmod +x "$DEST/$f"
+done
+echo "Engine -> $DEST (can: bash curl python3 jq)"
 
 if [ -f "$DEST/config" ]; then
   echo "CONFIG_EXISTS: giu nguyen $DEST/config (khong ghi de)"

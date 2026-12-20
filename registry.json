@@ -411,8 +411,8 @@
       "id": "report-be",
       "type": "skill",
       "path": "skills/report-be",
-      "version": "1.0.0",
-      "hash": "sha256:cade5c5dd926f7eae3d8bd0ab28bb6a8fc168950c410b76ddf627049978598bf",
+      "version": "1.1.0",
+      "hash": "sha256:554760b405c79c636b343531fca7cb96e500594dbeae5e687a14db429de17e30",
       "portable": false,
       "harness": [
         "claude-code"

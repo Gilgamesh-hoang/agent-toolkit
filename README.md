@@ -72,7 +72,7 @@ Every item below comes straight from `registry.json` — open a type to browse i
 - [`nplus-test`](skills/nplus-test) (1.0.0) — Write a test that also catches N+1 queries via hypersistence SQLStatementCountValidator + H2.
 - [`read-issue`](skills/read-issue) (1.0.0) — Read a Syrix chat issue (report-problem) via API using the cached token — no browser login.
 - [`read-ticket`](skills/read-ticket) (1.0.0) — Read an Xperc task-mgmt ticket via API using the cached token — no browser login.
-- [`report-be`](skills/report-be) (1.0.0) — Build an end-of-day Daily Report for the BE leader/team from Xperc tasks + GitLab MRs created that day.
+- [`report-be`](skills/report-be) (1.1.0) — Build an end-of-day Daily Report for the BE leader/team from Xperc tasks + GitLab MRs created that day; also drafts a spoken-style weekly report, standalone (own task reader + login).
 - [`springboot-testing`](skills/springboot-testing) (1.0.0) — Write high-quality Spring Boot unit/integration tests with a spec-driven oracle.
 - [`task-writer`](skills/task-writer) (1.0.0) — Write a task title + description as an HTML block, ready to paste into Jira/GitLab/Xperc.
 - [`ui-ux-pro-max`](skills/ui-ux-pro-max) (1.0.0) — UI/UX design intelligence for web, mobile and desktop — styles, palettes, fonts, guidelines, icons.
