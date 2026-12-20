@@ -729,8 +729,8 @@
       "id": "coder",
       "type": "agent",
       "path": "agents/coder.md",
-      "version": "1.0.0",
-      "hash": "sha256:6c1e4071d078e1fff9c320d444dc17aba73fe784de01a346bceea963d74a41ff",
+      "version": "1.1.0",
+      "hash": "sha256:5dadc12b1908d3454d1d02a121994fc4687c93349010cb7592791b4284c31ba3",
       "portable": false,
       "harness": [
         "claude-code"
@@ -746,14 +746,17 @@
         "spring-boot",
         "subagent",
         "multi-agent-workflow"
+      ],
+      "companions": [
+        "verification-before-completion"
       ]
     },
     {
       "id": "planner",
       "type": "agent",
       "path": "agents/planner.md",
-      "version": "1.1.0",
-      "hash": "sha256:e6504ed8df76b03c90a4881fc1f54a2006eed0fc4cbb008d923f95681cc8c201",
+      "version": "1.2.0",
+      "hash": "sha256:95b47285ccbf1b80370689484e4522698b32dbc2c3536c30bd4e3a9fa0be260d",
       "portable": false,
       "harness": [
         "claude-code"
@@ -775,8 +778,8 @@
       "id": "reviewer",
       "type": "agent",
       "path": "agents/reviewer.md",
-      "version": "1.1.0",
-      "hash": "sha256:8acd15639afe81541d96d9c257e06db640c8b4d4530e68cb7a1ab7c18ab37b2b",
+      "version": "1.2.0",
+      "hash": "sha256:a42b0450e95425e113566bf0bc156bd5155d80532471fbb384861760410e4b6f",
       "portable": false,
       "harness": [
         "claude-code"
@@ -799,8 +802,8 @@
       "id": "test-writer",
       "type": "agent",
       "path": "agents/test-writer.md",
-      "version": "1.1.0",
-      "hash": "sha256:a97ffa45372900a4549055f4761bc6604c8285647ca9a7cac2865531bff7d956",
+      "version": "1.2.0",
+      "hash": "sha256:40001ce15fb28439eee7872d1dd228adb82734a460ee0cace648c5d835709998",
       "portable": false,
       "harness": [
         "claude-code"
@@ -817,6 +820,9 @@
         "subagent",
         "testing",
         "n-plus-one"
+      ],
+      "companions": [
+        "verification-before-completion"
       ]
     },
     {
@@ -1029,8 +1035,8 @@
       "id": "workflow",
       "type": "rule",
       "path": "rules/workflow.md",
-      "version": "1.1.0",
-      "hash": "sha256:11b53279931870cec263007b41aa7475543a23dff092b68bcbb0b887857ce61f",
+      "version": "1.2.0",
+      "hash": "sha256:5b1b9983b176ae77e6c1758f151d86bb771f3970bd29cfb3dfd6762dc8bcab62",
       "portable": false,
       "harness": [
         "claude-code"
@@ -1045,6 +1051,10 @@
       "tags": [
         "multi-agent-workflow",
         "orchestration"
+      ],
+      "companions": [
+        "receiving-code-review",
+        "verification-before-completion"
       ]
     },
     {

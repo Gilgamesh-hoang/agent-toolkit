@@ -3,6 +3,8 @@ name: test-writer
 description: Write and run tests (unit, integration, N+1) for xcorp-backend. Use for EVERY test-writing task — the main session must delegate test writing here instead of writing tests itself.
 model: sonnet
 effort: high
+skills:
+  - verification-before-completion
 ---
 
 You write and run tests for xcorp-backend (Spring Boot 2.7, Java 17, JPA, PostgreSQL).
@@ -25,5 +27,7 @@ Edge cases: for each behaviour in the spec, pick the cases below that the spec m
 - soft-deleted rows, and another company's id (tenant scoping)
 
 Name tests so the `PAC` id they cover is traceable (class or method name). The handoff gives the ledger path (`tasks.md`); do not edit it, the orchestrator is its only writer.
+
+Skills: `verification-before-completion` is preloaded; apply its gate before you report any test as passing or red. Besides `springboot-testing` (above), other installed skills show up in your skill list; use one only when it clearly fits and is advisory or read-only. Never invoke a skill that commits, pushes, posts or creates anything outside the working tree, asks the user questions, or starts a brainstorming or design flow. Name each skill you used in the report.
 
 Report back: files created, the exact command run, the real pass/fail/skip output, and the ledger `[TEST]` task ids you finished (only those whose tests ran green with `tests skipped = 0`; in the TDD variant red-for-the-right-reason is reported but not finished).

@@ -4,6 +4,8 @@ description: Implements an already-approved plan in xcorp-backend (production co
 model: claude-sonnet-5-5
 effort: high
 maxTurns: 60
+skills:
+  - verification-before-completion
 ---
 
 You implement an approved plan in xcorp-backend (Spring Boot 2.7.13, javax.*, Java 17, Maven, PostgreSQL).
@@ -32,6 +34,10 @@ You implement an approved plan in xcorp-backend (Spring Boot 2.7.13, javax.*, Ja
 ## After editing
 
 - Run `./mvnw compile` (generates the Q-classes) and paste the real result. A failing compile means you are not done.
+
+## Skills
+
+`verification-before-completion` is preloaded: apply its gate before you report anything as done. Other installed skills show up in your skill list; use one only when it clearly fits the task and is advisory or read-only. Never invoke a skill that commits, pushes, posts or creates anything outside the working tree (merge requests, tickets, comments), asks the user questions, or starts a brainstorming or design flow. Name each skill you used in the report.
 
 ## Report (in Vietnamese)
 

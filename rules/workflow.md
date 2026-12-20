@@ -14,7 +14,7 @@ The main session is the orchestrator. Workers: `planner`, `coder`, `test-writer`
 3. `coder` implements the approved plan (production code only).
 4. `test-writer` writes tests (classes to test + acceptance criteria). Tests derive from the spec, **never** from the implementation.
 5. `reviewer` reviews the uncommitted change (changed files, ticket, acceptance criteria, files to skip). It reports each finding as **file:line + the exact change** so round-2 is one shot, and runs its axes (correctness, security, performance/N+1, style) as parallel read-only passes over the same frozen diff. It also checks the ledger against the real code (§2b) and reports `Tiến độ: xác nhận x/y`.
-6. If CRITICAL or HIGH findings remain, or the reviewer proposes Convergence tasks: append those tasks to the ledger, then `coder` fixes, `test-writer` updates tests if needed, `reviewer` runs again. Max 3 rounds, unattended; still CRITICAL/HIGH after round 3 → stop and report, listing any Convergence task still open.
+6. If CRITICAL or HIGH findings remain, or the reviewer proposes Convergence tasks: first verify each finding against the code (`receiving-code-review` skill) and keep only those that hold, append those tasks to the ledger, then `coder` fixes, `test-writer` updates tests if needed, `reviewer` runs again. Max 3 rounds, unattended; still CRITICAL/HIGH after round 3 → stop and report, listing any Convergence task still open.
 
 **TDD (red-first) variant** — swap 3↔4: `test-writer` writes the failing tests **first**, each confirmed red *for the right reason* before any production code; then `coder` implements only enough to turn those frozen tests green. Work one approved seam at a time — write that seam's tests together, then implement — but do not write every seam's tests up front (that commits to imagined behaviour). Tests are frozen: a test that looks wrong → stop and ask, never edit it to go green.
 
@@ -78,7 +78,7 @@ Each worker runs `./mvnw compile` and the clean-code hook **before** handing bac
 
 ## 5. Do not trust bare reports
 
-Require the commands that were run and their real output. Re-run a decisive check yourself when a claim looks too clean. Pin N+1 `assertSelectCount` to a measured constant, or assert `count(small tree) == count(large tree)`, so an off-by-one query change is caught, not guessed. Before any refactor step, land characterization tests that freeze current behaviour first, then refactor under their cover.
+Require the commands that were run and their real output. Re-run a decisive check yourself when a claim looks too clean. Pin N+1 `assertSelectCount` to a measured constant, or assert `count(small tree) == count(large tree)`, so an off-by-one query change is caught, not guessed. Before any refactor step, land characterization tests that freeze current behaviour first, then refactor under their cover. Apply the `verification-before-completion` skill before any completion claim: it needs this message's command output (`./mvnw compile`, tests with `skipped = 0`, or the VCS diff behind a worker's report).
 
 ## 6. Parallelism that stays correct
 
