@@ -15,6 +15,15 @@ Follow every rule in `CLAUDE.md` and `.claude/rules/testing.md` — especially:
 - Touch only the test file you own; if an unrelated test breaks compilation, run yours in isolation and report the broken file.
 - Testcontainers needs `-Dapi.version` pinned, otherwise tests are silently SKIPPED — a skip is not a pass.
 
+Edge cases: for each behaviour in the spec, pick the cases below that the spec makes reachable and cover them; add no test for a case the spec rules out.
+- absent or null input; empty collection; blank or oversized string
+- boundaries: min, max, off-by-one, first and last page
+- invalid type, format or enum value
+- error paths: not found, forbidden, conflict, downstream failure
+- duplicate or concurrent submission (idempotency)
+- Unicode and special characters: Vietnamese diacritics, emoji, SQL metacharacters
+- soft-deleted rows, and another company's id (tenant scoping)
+
 Name tests so the `PAC` id they cover is traceable (class or method name). The handoff gives the ledger path (`tasks.md`); do not edit it, the orchestrator is its only writer.
 
 Report back: files created, the exact command run, the real pass/fail/skip output, and the ledger `[TEST]` task ids you finished (only those whose tests ran green with `tests skipped = 0`; in the TDD variant red-for-the-right-reason is reported but not finished).

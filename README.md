@@ -97,7 +97,7 @@ Every item below comes straight from `registry.json` — open a type to browse i
 - [`60-xcorp-schema`](rules/60-xcorp-schema.md) (1.0.0) — xcorp project's Postgres/Liquibase schema rules: changeset numbering, rollback-with-backup.
 - [`naming`](rules/naming.md) (1.0.0) — Name every symbol by business meaning, never by UI/presentation words.
 - [`no-secrets-in-commits`](rules/no-secrets-in-commits.md) (1.0.0) — Never stage or commit a file that looks like it holds a credential.
-- [`workflow`](rules/workflow.md) (1.0.0) — Multi-agent orchestration flow (planner → coder → test-writer → reviewer).
+- [`workflow`](rules/workflow.md) (1.1.0) — Multi-agent orchestration flow (planner → coder → test-writer → reviewer).
 
 </details>
 
@@ -111,9 +111,9 @@ Every item below comes straight from `registry.json` — open a type to browse i
 - [`impeccable-documenter`](agents/impeccable-documenter.md) (4.8.0) — Record DESIGN.md and its sidecar from a finished Impeccable build.
 - [`impeccable-finish-reviewer`](agents/impeccable-finish-reviewer.md) (4.8.0) — Review a finished Impeccable build against its direction contract and quality bar.
 - [`impeccable-manual-edit-applier`](agents/impeccable-manual-edit-applier.md) (4.8.0) — Apply leased Impeccable live manual copy-edit batches to source.
-- [`planner`](agents/planner.md) (1.0.0) — Read-only explorer/planner; returns a plan for approval, never writes code. Originally authored for xcorp-backend (Spring Boot).
-- [`reviewer`](agents/reviewer.md) (1.0.0) — Read-only reviewer for uncommitted changes; reports findings, never edits. Originally authored for xcorp-backend (Spring Boot).
-- [`test-writer`](agents/test-writer.md) (1.0.0) — Writes and runs unit/integration/N+1 tests. Originally authored for xcorp-backend (Spring Boot).
+- [`planner`](agents/planner.md) (1.1.0) — Read-only explorer/planner; returns a plan for approval, never writes code. Originally authored for xcorp-backend (Spring Boot).
+- [`reviewer`](agents/reviewer.md) (1.1.0) — Read-only reviewer for uncommitted changes; reports findings, never edits. Originally authored for xcorp-backend (Spring Boot).
+- [`test-writer`](agents/test-writer.md) (1.1.0) — Writes and runs unit/integration/N+1 tests. Originally authored for xcorp-backend (Spring Boot).
 
 </details>
 

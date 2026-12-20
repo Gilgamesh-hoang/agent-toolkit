@@ -10,7 +10,7 @@ The main session is the orchestrator. Workers: `planner`, `coder`, `test-writer`
 ## 2. Flow
 
 1. `planner` explores and returns the plan plus the ledger text (§2b); it runs its own read-only analyze pass and fixes the plan once before returning. Run `impact` here **once**; carry its results into later handoffs so `coder` re-runs it only for symbols the plan did not cover.
-2. Save the ledger (§2b), then present plan + ledger + the planner's clarify questions and the ledger-folder question (if any), and STOP. This is the one mandatory gate: do not start any writer until the user explicitly says the plan is approved.
+2. Save the ledger (§2b) and `plan.md` (§2c), then present plan + ledger + the planner's clarify questions and the ledger-folder question (if any), and STOP. This is the one mandatory gate: do not start any writer until the user explicitly says the plan is approved.
 3. `coder` implements the approved plan (production code only).
 4. `test-writer` writes tests (classes to test + acceptance criteria). Tests derive from the spec, **never** from the implementation.
 5. `reviewer` reviews the uncommitted change (changed files, ticket, acceptance criteria, files to skip). It reports each finding as **file:line + the exact change** so round-2 is one shot, and runs its axes (correctness, security, performance/N+1, style) as parallel read-only passes over the same frozen diff. It also checks the ledger against the real code (§2b) and reports `Tiến độ: xác nhận x/y`.
@@ -55,6 +55,18 @@ Anything before the gate that needs the user (clarify questions, an analyze CRIT
 - **Replanning**: when the user re-approves a changed plan, regenerate the ledger; tasks the new plan drops become `[~]`. Never delete or renumber.
 - **Convergence**: the reviewer reports code-vs-ledger gaps (`missing`, `partial`, `contradicts`, `unrequested`). Only CRITICAL/HIGH gaps become tasks: the orchestrator appends them under `## Phase N: Convergence` with the next free ids. Lower gaps stay in the report.
 - Small tasks (§1) use no ledger.
+
+## 2c. Compaction: state on disk first, compact only at a boundary
+
+Auto-compaction fires at an arbitrary point, so nothing needed afterwards may live only in chat. The ledger folder (§2b) is the memory; the orchestrator is the only writer of its files. Like `docs/`, it is gitignored.
+
+- **`plan.md`** (next to `tasks.md`): saved at the plan gate, regenerated on re-approval. It holds planner sections 3-8 (impact and `risk` per symbol, the file:line the planner verified, test strategy with the TDD or code-first order per seam, forbidden zones, PACs) plus the user's answers and overrides at the gate.
+- **`## Trạng thái`** block at the top of `tasks.md`, at most 8 lines, rewritten at every step change: ticket, worktree absolute path (if any), phase, order per seam, next step, last verified gate results (command + pass/fail), open questions. Cheap, so even an unplanned auto-compact is recoverable.
+- **Compact only when** (1) the plan is approved and `plan.md` plus the ledger are saved, before `coder` starts; (2) a fix-loop round has ended: reviewer verdict recorded, Convergence tasks appended, no worker running; (3) switching to an unrelated task.
+- **Never compact** while a worker runs, inside a fix-loop round, while waiting for the user's answer, or while a decision exists only in chat.
+- **How**: the orchestrator cannot run `/compact`. It writes "Sẵn sàng nén" and prints a paste-ready command:
+  `/compact Keep: ticket <id>, absolute paths of plan.md and tasks.md, worktree path, the user's decisions and overrides, order per seam, forbidden zones flagged, next step. Drop: exploration output, file contents, raw planner and reviewer transcripts (already in plan.md and the ledger).`
+- **Resume**: after any compaction, first read `plan.md` and `tasks.md` (`## Trạng thái` included) and rebuild handoffs from them, never from remembered chat. Workers never inherit the conversation (§3), so compaction costs them nothing.
 
 ## 3. Handoff
 
