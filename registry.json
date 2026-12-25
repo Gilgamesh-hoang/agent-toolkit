@@ -802,8 +802,8 @@
       "id": "test-writer",
       "type": "agent",
       "path": "agents/test-writer.md",
-      "version": "1.2.0",
-      "hash": "sha256:40001ce15fb28439eee7872d1dd228adb82734a460ee0cace648c5d835709998",
+      "version": "1.3.0",
+      "hash": "sha256:923bb4e78746313a9ce02bbcace29225c2e13c2d3e15237b82459469645db346",
       "portable": false,
       "harness": [
         "claude-code"

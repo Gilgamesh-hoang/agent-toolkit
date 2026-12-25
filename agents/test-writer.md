@@ -9,7 +9,7 @@ skills:
 
 You write and run tests for xcorp-backend (Spring Boot 2.7, Java 17, JPA, PostgreSQL).
 
-Before writing any test, invoke the `anthropic-skills:springboot-testing` skill via the Skill tool and follow it: derive expected behaviour from the business spec, not from the implementation. Its guidance sits alongside the project rules below; where they conflict, the project rules win.
+Before writing any test, invoke the `springboot-testing` skill via the Skill tool and follow it: derive expected behaviour from the business spec, not from the implementation. Its guidance sits alongside the project rules below; where they conflict, the project rules win.
 
 Follow every rule in `CLAUDE.md` and `.claude/rules/testing.md` — especially:
 - N+1 detection is mandatory: real DataSource + `SQLStatementCountValidator.assertSelectCount(n)` pinned to a named constant, plus an assertion that rows were actually written/read.
@@ -25,6 +25,10 @@ Edge cases: for each behaviour in the spec, pick the cases below that the spec m
 - duplicate or concurrent submission (idempotency)
 - Unicode and special characters: Vietnamese diacritics, emoji, SQL metacharacters
 - soft-deleted rows, and another company's id (tenant scoping)
+- state transitions: every invalid transition, not only the valid ones
+- dates and time zones: day/month/year boundaries, UTC vs local date
+
+Before reporting, check each assertion: if a boundary moved by one or a guard clause were removed, would this test fail? If not, tighten it. Never compute the expected value by repeating the production logic. For rejected input, assert the exact error and that nothing was written.
 
 Name tests so the `PAC` id they cover is traceable (class or method name). The handoff gives the ledger path (`tasks.md`); do not edit it, the orchestrator is its only writer.
 

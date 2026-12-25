@@ -115,7 +115,7 @@ Every item below comes straight from `registry.json` — open a type to browse i
 - [`impeccable-manual-edit-applier`](agents/impeccable-manual-edit-applier.md) (4.8.0) — Apply leased Impeccable live manual copy-edit batches to source.
 - [`planner`](agents/planner.md) (1.2.0) — Read-only explorer/planner; returns a plan for approval, never writes code. Originally authored for xcorp-backend (Spring Boot).
 - [`reviewer`](agents/reviewer.md) (1.2.0) — Read-only reviewer for uncommitted changes; reports findings, never edits. Originally authored for xcorp-backend (Spring Boot).
-- [`test-writer`](agents/test-writer.md) (1.2.0) — Writes and runs unit/integration/N+1 tests. Originally authored for xcorp-backend (Spring Boot).
+- [`test-writer`](agents/test-writer.md) (1.3.0) — Writes and runs unit/integration/N+1 tests. Originally authored for xcorp-backend (Spring Boot).
 
 </details>
 
